@@ -1,18 +1,488 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>openflix</title>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Arial, sans-serif; background: #111; color: #fff; }
-      main { text-align: center; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>openflix.online</h1>
-      <p>Yeni site hazır.</p>
+<head>
+  <!-- file: index.html | target: static hosting (Vercel/GitHub Pages) | edit BUY_LINK below -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openflix | Valorant Spoofer</title>
+  <meta name="description" content="Valorant için HWID spoofer. TPM ve anakart kimliklerini tek tıkla yenile. One Time ve Lifetime paketler.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --bg2: #12141a;
+      --card: #151821;
+      --card2: #1a1e29;
+      --line: #262b38;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --accent: #ff4655;
+      --accent2: #ff7a85;
+      --ok: #7dffb2;
+      --warn: #ffd36a;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(255,70,85,.22), transparent 60%),
+        radial-gradient(700px 400px at 10% 10%, rgba(255,70,85,.10), transparent 60%),
+        linear-gradient(180deg, #090a0d 0%, var(--bg) 100%);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; position: relative; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,12,15,.92), rgba(11,12,15,.65));
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .4px;
+    }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #a3121f);
+      display: grid; place-items: center; font-family: "IBM Plex Mono", monospace;
+      font-size: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px rgba(255,70,85,.35);
+    }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 22px; border-radius: 12px; border: 1px solid transparent;
+      font-weight: 700; font-size: 15px; cursor: pointer; transition: .2s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 10px 30px rgba(255,70,85,.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--accent2); }
+    .btn-ghost {
+      background: rgba(255,255,255,.03); border-color: var(--line); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: #3a4155; background: rgba(255,255,255,.06); }
+
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px;
+      padding: 56px 0 30px; align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted);
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.02); margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 5px rgba(125,255,178,.08); }
+    h1 {
+      margin: 0; font-size: clamp(38px, 6vw, 74px); line-height: .96; letter-spacing: -2px;
+      max-width: 760px;
+    }
+    h1 .red { color: var(--accent); }
+    .lead {
+      margin: 22px 0 0; color: var(--muted); font-size: 18px; max-width: 680px;
+    }
+    .hero-actions { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; max-width: 640px;
+    }
+    .stat {
+      padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(255,255,255,.02);
+    }
+    .stat b { display: block; font-size: 20px; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .panel {
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid var(--line); border-radius: 24px; padding: 26px;
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .panel::after {
+      content: ""; position: absolute; top: -120px; right: -120px; width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255,70,85,.25), transparent 65%); pointer-events: none;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+      font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted);
+    }
+    .status-pill {
+      color: var(--ok); background: rgba(125,255,178,.08); border: 1px solid rgba(125,255,178,.2);
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .terminal {
+      font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #cfd6e2;
+      background: #0d1016; border: 1px solid #1f2532; border-radius: 14px; padding: 18px;
+      min-height: 260px;
+    }
+    .terminal .line { margin: 0 0 10px; white-space: pre-wrap; }
+    .k { color: #7f8aa0; }
+    .v { color: #fff; }
+    .ok { color: var(--ok); }
+    .ac { color: var(--accent2); }
+
+    section { padding: 34px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head .tag {
+      font-family: "IBM Plex Mono", monospace; color: var(--accent2); font-size: 13px; margin-bottom: 10px; display: block;
+    }
+    h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin: 12px 0 0; max-width: 700px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .feature {
+      background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; transition: .2s ease;
+    }
+    .feature:hover { transform: translateY(-3px); border-color: #3a4155; background: rgba(255,255,255,.035); }
+    .icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(255,70,85,.1); color: var(--accent2); margin-bottom: 14px; font-size: 18px;
+      border: 1px solid rgba(255,70,85,.2);
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .pricing {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch;
+    }
+    .price-card {
+      background: linear-gradient(180deg, #181c26, #13161f);
+      border: 1px solid var(--line); border-radius: 24px; padding: 30px; position: relative;
+      box-shadow: var(--shadow);
+    }
+    .price-card.featured {
+      border-color: rgba(255,70,85,.55);
+      box-shadow: 0 0 0 1px rgba(255,70,85,.25), 0 25px 70px rgba(255,70,85,.12);
+    }
+    .badge {
+      position: absolute; top: 18px; right: 18px;
+      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 999px;
+      background: rgba(255,70,85,.14); color: #ffb0b7; border: 1px solid rgba(255,70,85,.28);
+    }
+    .plan-name { color: var(--muted); font-size: 14px; font-family: "IBM Plex Mono", monospace; margin-bottom: 8px; }
+    .price { display: flex; align-items: flex-end; gap: 10px; margin: 10px 0 6px; }
+    .price .now { font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+    .price .old {
+      color: #7f8796; font-size: 24px; text-decoration: line-through; text-decoration-color: #8a5560;
+      margin-bottom: 6px;
+    }
+    .save { color: var(--ok); font-size: 14px; font-weight: 600; margin-bottom: 22px; display: block; }
+    .list { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 12px; }
+    .list li { display: flex; gap: 10px; color: #d9dee8; font-size: 15px; }
+    .check { color: var(--ok); font-weight: 700; flex: 0 0 auto; }
+    .price-card .btn { width: 100%; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info {
+      padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.02);
+    }
+    .info h3 { margin: 0 0 10px; font-size: 18px; }
+    .info p, .info li { color: var(--muted); font-size: 14px; margin: 0; }
+    .info ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+
+    .faq { display: grid; gap: 12px; }
+    details {
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); padding: 0 18px;
+    }
+    summary {
+      cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; position: relative; padding-right: 24px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 0; color: var(--muted); }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .cta-banner {
+      margin: 20px 0 10px; padding: 30px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,70,85,.18), rgba(255,70,85,.04));
+      border: 1px solid rgba(255,70,85,.28);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .cta-banner h2 { font-size: 30px; margin-bottom: 6px; }
+    .cta-banner p { margin: 0; color: var(--muted); }
+
+    footer {
+      padding: 34px 0 50px; color: #7f8796; font-size: 13px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      border-top: 1px solid var(--line); margin-top: 30px;
+    }
+    .mono { font-family: "IBM Plex Mono", monospace; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing, .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(1180px, calc(100% - 28px)); }
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .price .now { font-size: 44px; }
+      .cta-banner { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <div class="logo">OF</div>
+        <span>openflix</span>
+      </a>
+      <div class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#paketler">Paketler</a>
+        <a href="#sss">SSS</a>
+      </div>
+      <a class="btn btn-primary" href="#paketler">Satın Al</a>
+    </nav>
+
+    <main id="top" class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> VALORANT UYUMLU • GÜNCEL BUILD</div>
+        <h1>HWID temiz.<br><span class="red">Tek tıkla hazır.</span></h1>
+        <p class="lead">
+          openflix Spoofer, Valorant için TPM ve tüm anakart/cihaz kimliklerini yeniler.
+          Eski ban izini bırakmadan sisteme temiz bir donanım kimliği verir.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#paketler">Paketleri Gör</a>
+          <a class="btn btn-ghost" href="#ozellikler">Neleri Spooflar?</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>TPM</b><span>TPM / Secure Boot kimliği</span></div>
+          <div class="stat"><b>1 Tık</b><span>Otomatik spoof + temizlik</span></div>
+          <div class="stat"><b>Win 10/11</b><span>Güncel Windows sürümleri</span></div>
+        </div>
+      </div>
+
+      <div class="panel" aria-label="Spoofer durum paneli">
+        <div class="panel-head">
+          <span>openflix-spoofer / status</span>
+          <span class="status-pill">● READY</span>
+        </div>
+        <div class="terminal">
+          <p class="line"><span class="k">[+]</span> <span class="v">TPM Identifier</span> .............. <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">SMBIOS / BIOS / Board</span> ......... <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">Disk Serial (NVMe/SSD)</span> ........ <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">MAC / Network Adapters</span> ........ <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">GPU / Monitor EDID</span> ............ <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">Windows MachineGuid / HWID</span> .... <span class="ok">SPOOFED</span></p>
+          <p class="line"><span class="k">[+]</span> <span class="v">Vanguard Trace Cleanup</span> ........ <span class="ok">DONE</span></p>
+          <p class="line"><span class="k">[>]</span> <span class="ac">System status: CLEAN</span></p>
+        </div>
+      </div>
     </main>
-  </body>
+
+    <section id="ozellikler">
+      <div class="section-head">
+        <span class="tag">// NELERİ SPOOFLAR</span>
+        <h2>Tüm donanım kimliği, tek pakette.</h2>
+        <p>Valorant / Vanguard’ın kontrol ettiği kritik kimlikleri hedefler. TPM dahil anakart ve çevre donanım bilgilerini yeniler.</p>
+      </div>
+
+      <div class="grid">
+        <article class="feature">
+          <div class="icon">T</div>
+          <h3>TPM Spoof</h3>
+          <p>TPM ve ilgili güvenlik kimliklerini yeniler. HWID ban sonrası temiz başlangıç için kritik katman.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">M</div>
+          <h3>Anakart / SMBIOS</h3>
+          <p>Baseboard serial, BIOS serial, sistem UUID, üretici ve model bilgilerini değiştirir.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">D</div>
+          <h3>Disk Serileri</h3>
+          <p>NVMe / SSD / HDD disk seri numaralarını ve volume kimliklerini spooflar.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">N</div>
+          <h3>MAC & Ağ</h3>
+          <p>Tüm ağ adaptörlerinin MAC adreslerini ve ağ kaynaklı kimlik izlerini yeniler.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">G</div>
+          <h3>GPU & Monitör</h3>
+          <p>GPU ID ve monitör EDID/seri bilgilerini değiştirerek ekran-donanım eşleşmesini kırar.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">C</div>
+          <h3>CPU & RAM</h3>
+          <p>İşlemci ve bellek tarafındaki okunabilir donanım tanımlayıcılarını maskeler.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">W</div>
+          <h3>Windows Kimliği</h3>
+          <p>MachineGuid, HWID profili ve registry’deki cihaz izlerini temizler/yeniler.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">V</div>
+          <h3>Valorant İz Temizliği</h3>
+          <p>Vanguard/Valorant kaynaklı izler için temizlik adımları. Temiz sisteme yeniden giriş için hazırlar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="paketler">
+      <div class="section-head">
+        <span class="tag">// PAKETLER</span>
+        <h2>Net fiyat. Gereksiz paket yok.</h2>
+        <p>İhtiyacına göre seç. İndirimli fiyatlar sınırlı süre aktif.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="price-card">
+          <div class="plan-name">ONE TIME</div>
+          <h3>Tek Kullanım</h3>
+          <div class="price">
+            <span class="now">$10</span>
+            <span class="old">$20</span>
+          </div>
+          <span class="save">%50 indirim</span>
+          <ul class="list">
+            <li><span class="check">✓</span><span>1 PC için tek seferlik spoof</span></li>
+            <li><span class="check">✓</span><span>TPM + tüm anakart bilgileri</span></li>
+            <li><span class="check">✓</span><span>Disk / MAC / GPU / Windows ID</span></li>
+            <li><span class="check">✓</span><span>Valorant / Vanguard uyumlu</span></li>
+            <li><span class="check">✓</span><span>Kurulum desteği</span></li>
+          </ul>
+          <button class="btn btn-ghost buy-btn" data-plan="One Time - $10">One Time Satın Al</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="badge">EN ÇOK TERCİH EDİLEN</div>
+          <div class="plan-name">LIFETIME</div>
+          <h3>Sınırsız Kullanım</h3>
+          <div class="price">
+            <span class="now">$20</span>
+            <span class="old">$40</span>
+          </div>
+          <span class="save">%50 indirim</span>
+          <ul class="list">
+            <li><span class="check">✓</span><span>Sınırsız spoof (aynı PC)</span></li>
+            <li><span class="check">✓</span><span>TPM + tüm anakart bilgileri</span></li>
+            <li><span class="check">✓</span><span>Disk / MAC / GPU / Windows ID</span></li>
+            <li><span class="check">✓</span><span>Gelecek güncellemeler dahil</span></li>
+            <li><span class="check">✓</span><span>Öncelikli destek</span></li>
+          </ul>
+          <button class="btn btn-primary buy-btn" data-plan="Lifetime - $20">Lifetime Satın Al</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="info-grid">
+        <div class="info">
+          <h3>Nasıl çalışır?</h3>
+          <ul>
+            <li>Paketini seçip satın alırsın.</li>
+            <li>Loader + lisans anahtarı teslim edilir.</li>
+            <li>Programı yönetici çalıştır, spoofu başlat.</li>
+            <li>Yeniden başlat, temiz kimlikle giriş yap.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>Uyumluluk</h3>
+          <ul>
+            <li>Oyun: Valorant (Vanguard)</li>
+            <li>Sistem: Windows 10 / 11</li>
+            <li>Anakart: Intel & AMD (çoğu model)</li>
+            <li>Teslimat: Dijital, anlık</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="section-head">
+        <span class="tag">// SSS</span>
+        <h2>Sık sorulanlar</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>One Time ile Lifetime farkı ne?</summary>
+          <p>One Time tek seferlik spoof hakkı verir. Lifetime aynı bilgisayarda sınırsız spoof ve gelecek güncellemeleri kapsar.</p>
+        </details>
+        <details>
+          <summary>Hangi bilgileri değiştiriyor?</summary>
+          <p>TPM, SMBIOS (anakart/BIOS/UUID/serial), disk seri numaraları, MAC adresleri, GPU/monitör kimlikleri, CPU/RAM tanımlayıcıları ve Windows HWID/MachineGuid gibi izler hedeflenir.</p>
+        </details>
+        <details>
+          <summary>Format atmam gerekir mi?</summary>
+          <p>Çoğu durumda gerekmez. Ban durumuna ve sistem izlerine göre destek ekibimiz yönlendirir.</p>
+        </details>
+        <details>
+          <summary>Satın alma sonrası teslimat nasıl?</summary>
+          <p>Ödeme sonrası lisans ve indirme bağlantısı Discord üzerinden teslim edilir.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h2>Hazırsan temizle.</h2>
+        <p>One Time $10 / Lifetime $20. İndirim aktifken al.</p>
+      </div>
+      <a class="btn btn-primary" id="contactBtn" href="#">Discord’dan Satın Al</a>
+    </div>
+
+    <footer>
+      <div>© <span id="year"></span> openflix. Tüm hakları saklıdır.</div>
+      <div class="mono">openflix.online</div>
+    </footer>
+  </div>
+
+  <script>
+    // BURAYI DEĞİŞTİR: kendi Discord davet linkini veya ödeme linkini yaz.
+    const BUY_LINK = "https://discord.gg/SENIN_LINKIN";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function goBuy(plan) {
+      const url = BUY_LINK;
+      if (!url || url.includes("SENIN_LINKIN")) {
+        alert(plan + " için satın alma linkini ayarla.\nindex.html içinde BUY_LINK değerini değiştir.");
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    document.querySelectorAll(".buy-btn").forEach(btn => {
+      btn.addEventListener("click", () => goBuy(btn.dataset.plan || "Paket"));
+    });
+
+    document.getElementById("contactBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      goBuy("İletişim");
+    });
+  </script>
+</body>
 </html>
