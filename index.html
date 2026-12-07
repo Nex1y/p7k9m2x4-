@@ -7,32 +7,30 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#040407}
 body{
-    nav, header, section, footer { position: relative; z-index: 2; }
     font-family:'Plus Jakarta Sans',sans-serif;
-    background:#050508;
+    background:transparent;
     color:#fff;
     overflow-x:hidden;
-    background-image:
-        radial-gradient(rgba(255,70,85,0.09) 1px, transparent 1px);
-    background-size:30px 30px;
+    position:relative;
 }
+#cyberWave{
+    position:fixed;inset:0;width:100vw;height:100vh;
+    z-index:0;pointer-events:none;display:block;
+}
+nav,header,section,footer{position:relative;z-index:2}
 a{text-decoration:none;color:inherit}
-@keyframes glowPulse{
-    0%,100%{transform:translate(-50%,0) scale(1);opacity:.85}
-    50%{transform:translate(-50%,20px) scale(1.06);opacity:1}
-}
-.ambient-light{
-    position:fixed;top:-240px;left:50%;width:1150px;height:580px;
-    background:radial-gradient(ellipse at center,rgba(255,70,85,.28) 0%,rgba(124,58,237,.16) 45%,transparent 72%);
-    pointer-events:none;z-index:-1;animation:glowPulse 8s ease-in-out infinite;
-}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-    nav{
+    .top-glow{
+    position:fixed;top:-220px;left:50%;transform:translateX(-50%);
+    width:1100px;height:520px;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(255,70,85,.28) 0%,rgba(147,51,234,.16) 45%,transparent 72%);
+}
+nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(5,5,8,.82);backdrop-filter:blur(22px);
-    border-bottom:1px solid rgba(255,255,255,.07);
+    background:rgba(4,4,7,.78);backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
 }
 .nav-box{height:76px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.5px}
@@ -40,7 +38,7 @@ a{text-decoration:none;color:inherit}
     width:40px;height:40px;border-radius:12px;
     background:linear-gradient(135deg,#ff4655,#9333ea);
     display:flex;align-items:center;justify-content:center;font-weight:800;
-    box-shadow:0 0 28px rgba(255,70,85,.45);
+    box-shadow:0 0 28px rgba(255,70,85,.5);
 }
 .brand span{color:#ff4655}
 .menu{display:flex;gap:36px;font-size:14px;font-weight:600;color:#9ca3af}
@@ -49,15 +47,15 @@ a{text-decoration:none;color:inherit}
 .dc-btn{
     background:linear-gradient(135deg,#ff4655,#d92638);
     padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;
-    box-shadow:0 0 24px rgba(255,70,85,.4);transition:.25s;
+    box-shadow:0 0 24px rgba(255,70,85,.45);transition:.25s;
 }
-.dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(255,70,85,.65)}
+.dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(255,70,85,.7)}
     .hero{padding:105px 24px 75px;text-align:center;max-width:940px;margin:0 auto}
 .live-pill{
     display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:99px;
-    background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);
+    background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
     color:#34d399;font-size:12px;font-weight:800;letter-spacing:.8px;margin-bottom:30px;
-    box-shadow:0 0 25px rgba(16,185,129,.15);
+    box-shadow:0 0 25px rgba(16,185,129,.18);
 }
 @keyframes pulseDot{
     0%,100%{transform:scale(1);opacity:1}
@@ -66,23 +64,24 @@ a{text-decoration:none;color:inherit}
 .pulse{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981;animation:pulseDot 2s infinite}
 .hero h1{font-size:clamp(42px,6.5vw,68px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:26px}
 .grad{background:linear-gradient(90deg,#ff4655,#fb7185,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#9ca3af;font-size:18px;max-width:660px;margin:0 auto 44px;line-height:1.65}
+.hero p{color:#b4bac6;font-size:18px;max-width:660px;margin:0 auto 44px;line-height:1.65}
 .cta-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .btn-main{
     background:linear-gradient(135deg,#ff4655,#9333ea);padding:17px 40px;border-radius:14px;
-    font-weight:800;font-size:15px;box-shadow:0 12px 35px rgba(255,70,85,.45);transition:.25s;
+    font-weight:800;font-size:15px;box-shadow:0 12px 35px rgba(255,70,85,.5);transition:.25s;
 }
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(255,70,85,.6)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(255,70,85,.65)}
 .btn-ghost{
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
-    padding:17px 40px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s;
+    background:rgba(15,15,24,.7);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.15);padding:17px 40px;border-radius:14px;
+    font-weight:700;font-size:15px;transition:.25s;
 }
-.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
     .stats-bar{
     margin-top:75px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-    background:linear-gradient(180deg,rgba(20,20,30,.85),rgba(12,12,18,.92));
-    border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:30px;
-    box-shadow:0 20px 50px rgba(0,0,0,.55);
+    background:rgba(12,12,20,.78);backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
 }
 .stat-item h4{font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
 .stat-item span{font-size:12px;color:#ff4655;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
@@ -93,29 +92,23 @@ a{text-decoration:none;color:inherit}
 .sec-head p{color:#9ca3af;font-size:16px;max-width:580px;margin:0 auto}
 .req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .req-card{
-    background:rgba(15,15,22,.82);border:1px solid rgba(255,255,255,.08);
-    border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;
-    transition:.25s;
+    background:rgba(12,12,20,.78);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;
+    display:flex;align-items:center;justify-content:space-between;transition:.25s;
 }
-.req-card:hover{border-color:rgba(255,70,85,.45);transform:translateY(-3px)}
+.req-card:hover{border-color:rgba(255,70,85,.5);transform:translateY(-3px)}
 .req-card strong{font-size:14px;font-weight:800;letter-spacing:.3px}
-.badge-val{
-    background:rgba(255,70,85,.12);border:1px solid rgba(255,70,85,.35);
-    color:#fb7185;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;
-}
-.badge-ok{
-    background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
-    color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;
-}
+.badge-val{background:rgba(255,70,85,.14);border:1px solid rgba(255,70,85,.4);color:#fb7185;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px}
+.badge-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px}
     .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
 .feat-card{
-    background:linear-gradient(180deg,rgba(20,20,30,.75),rgba(12,12,18,.92));
-    border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px;transition:.3s;
+    background:rgba(12,12,20,.78);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:36px;transition:.3s;
 }
-.feat-card:hover{border-color:rgba(255,70,85,.55);transform:translateY(-6px);box-shadow:0 20px 45px rgba(255,70,85,.18)}
+.feat-card:hover{border-color:rgba(255,70,85,.55);transform:translateY(-6px);box-shadow:0 20px 45px rgba(255,70,85,.2)}
 .feat-icon{
     width:50px;height:50px;border-radius:14px;
-    background:linear-gradient(135deg,rgba(255,70,85,.25),rgba(147,51,234,.22));
+    background:linear-gradient(135deg,rgba(255,70,85,.28),rgba(147,51,234,.24));
     border:1px solid rgba(255,70,85,.45);color:#fb7185;
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:22px;
 }
@@ -123,14 +116,14 @@ a{text-decoration:none;color:inherit}
 .feat-card p{font-size:15px;color:#9ca3af;line-height:1.65}
 .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:36px;max-width:980px;margin:0 auto}
 .p-card{
-    background:linear-gradient(180deg,rgba(18,18,26,.88),rgba(10,10,15,.96));
+    background:rgba(12,12,20,.84);backdrop-filter:blur(16px);
     border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:42px;
     display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.3s;
 }
-.p-card:hover{transform:translateY(-7px);border-color:rgba(255,70,85,.5)}
+.p-card:hover{transform:translateY(-7px);border-color:rgba(255,70,85,.55)}
 .p-popular{
-    background:linear-gradient(180deg,rgba(255,70,85,.16) 0%,rgba(12,12,18,.96) 100%);
-    border:1px solid rgba(255,70,85,.7);box-shadow:0 0 55px rgba(255,70,85,.22);
+    background:linear-gradient(180deg,rgba(255,70,85,.18) 0%,rgba(12,12,20,.92) 100%);
+    border:1px solid rgba(255,70,85,.75);box-shadow:0 0 55px rgba(255,70,85,.25);
 }
     .ribbon{
     position:absolute;top:-15px;right:30px;
@@ -158,19 +151,19 @@ a{text-decoration:none;color:inherit}
 .buy-pop:hover{opacity:.93;transform:translateY(-2px)}
     .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:20px}
 .step-card{
-    background:rgba(15,15,22,.75);border:1px solid rgba(255,255,255,.07);
-    border-radius:20px;padding:28px;position:relative;
+    background:rgba(12,12,20,.78);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;position:relative;
 }
 .step-num{font-size:12px;font-weight:800;color:#ff4655;letter-spacing:1.2px;margin-bottom:8px;display:block}
 .step-card h4{font-size:18px;font-weight:800;margin-bottom:8px}
 .step-card p{font-size:14px;color:#9ca3af;line-height:1.6}
 .faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-details{background:rgba(15,15,22,.82);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;cursor:pointer;transition:.2s}
+details{background:rgba(12,12,20,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 26px;cursor:pointer;transition:.2s}
 details:hover{border-color:rgba(255,70,85,.45)}
 summary{font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary span{color:#ff4655;font-size:22px;font-weight:800}
 details p{margin-top:14px;font-size:14px;color:#9ca3af;line-height:1.65}
-footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280;background:rgba(4,4,7,.85)}
 .foot-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal-card{background:#0d0d14;border:1px solid rgba(255,70,85,.55);border-radius:28px;max-width:440px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
@@ -180,7 +173,8 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 </style>
 </head>
 <body>
-<div class="ambient-light"></div>
+<canvas id="cyberWave"></canvas>
+<div class="top-glow"></div>
 
 <nav>
     <div class="wrap nav-box">
@@ -429,9 +423,7 @@ function closeModal() {
 window.onclick = function(e) {
     if (e.target === document.getElementById('buyModal')) closeModal();
 }
-<canvas id="cyberWave" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
 
-<script>
 const canvas = document.getElementById('cyberWave');
 const ctx = canvas.getContext('2d');
 let w, h, time = 0;
@@ -449,25 +441,24 @@ function drawWave() {
 
     const rows = 28;
     const cols = 36;
-    const horizon = h * 0.42;
+    const horizon = h * 0.38;
 
-    // Yatay dalgalanan neon lazer çizgileri
     for (let r = 0; r < rows; r++) {
         let progress = r / rows;
-        let yBase = horizon + Math.pow(progress, 2.1) * (h - horizon + 80);
-        let alpha = Math.sin(progress * Math.PI) * 0.45;
+        let yBase = horizon + Math.pow(progress, 2.0) * (h - horizon + 80);
+        let alpha = Math.sin(progress * Math.PI) * 0.65;
 
         ctx.beginPath();
-        ctx.lineWidth = 1 + progress * 1.4;
+        ctx.lineWidth = 1.2 + progress * 1.6;
         ctx.strokeStyle = r % 2 === 0 
             ? `rgba(255, 70, 85, ${alpha})` 
-            : `rgba(168, 85, 247, ${alpha * 0.85})`;
+            : `rgba(168, 85, 247, ${alpha * 0.9})`;
 
         for (let c = 0; c <= cols; c++) {
             let xRatio = c / cols;
             let x = xRatio * w;
-            let wave = Math.sin(xRatio * 7 + time + r * 0.35) * (14 * progress)
-                     + Math.cos(xRatio * 4 - time * 0.8) * (10 * progress);
+            let wave = Math.sin(xRatio * 7 + time + r * 0.35) * (16 * progress)
+                     + Math.cos(xRatio * 4 - time * 0.8) * (12 * progress);
             let y = yBase + wave;
 
             if (c === 0) ctx.moveTo(x, y);
@@ -476,7 +467,6 @@ function drawWave() {
         ctx.stroke();
     }
 
-    // Perspektif dikey siber çizgiler
     for (let c = 0; c <= cols; c++) {
         let xRatio = c / cols;
         let topX = w * 0.5 + (xRatio - 0.5) * (w * 0.35);
@@ -484,12 +474,12 @@ function drawWave() {
 
         let grad = ctx.createLinearGradient(topX, horizon, botX, h);
         grad.addColorStop(0, 'rgba(255, 70, 85, 0)');
-        grad.addColorStop(0.5, 'rgba(255, 70, 85, 0.14)');
-        grad.addColorStop(1, 'rgba(168, 85, 247, 0.25)');
+        grad.addColorStop(0.5, 'rgba(255, 70, 85, 0.22)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0.35)');
 
         ctx.beginPath();
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.1;
         ctx.moveTo(topX, horizon);
         ctx.lineTo(botX, h);
         ctx.stroke();
