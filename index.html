@@ -3,55 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS PERM | Kalıcı HWID & Spoofer Çözümleri</title>
+<title>OPENFLIX | Valorant Kalıcı Perm Spoofer</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
     font-family:'Plus Jakarta Sans',sans-serif;
-    background:#030306;
+    background:#050508;
     color:#fff;
     overflow-x:hidden;
     background-image:
-        radial-gradient(rgba(168,85,247,0.12) 1px, transparent 1px);
-    background-size:32px 32px;
+        radial-gradient(rgba(255,70,85,0.09) 1px, transparent 1px);
+    background-size:30px 30px;
 }
 a{text-decoration:none;color:inherit}
-@keyframes floatGlow{
+@keyframes glowPulse{
     0%,100%{transform:translate(-50%,0) scale(1);opacity:.85}
-    50%{transform:translate(-50%,25px) scale(1.08);opacity:1}
+    50%{transform:translate(-50%,20px) scale(1.06);opacity:1}
 }
 .ambient-light{
-    position:fixed;top:-220px;left:50%;width:1100px;height:560px;
-    background:radial-gradient(ellipse at center,rgba(124,58,237,.36) 0%,rgba(219,39,119,.14) 45%,transparent 72%);
-    pointer-events:none;z-index:-1;animation:floatGlow 8s ease-in-out infinite;
+    position:fixed;top:-240px;left:50%;width:1150px;height:580px;
+    background:radial-gradient(ellipse at center,rgba(255,70,85,.28) 0%,rgba(124,58,237,.16) 45%,transparent 72%);
+    pointer-events:none;z-index:-1;animation:glowPulse 8s ease-in-out infinite;
 }
-.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
     nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(3,3,6,.78);backdrop-filter:blur(22px);
+    background:rgba(5,5,8,.82);backdrop-filter:blur(22px);
     border-bottom:1px solid rgba(255,255,255,.07);
 }
 .nav-box{height:76px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.5px}
 .brand-icon{
     width:40px;height:40px;border-radius:12px;
-    background:linear-gradient(135deg,#7c3aed,#db2777);
+    background:linear-gradient(135deg,#ff4655,#9333ea);
     display:flex;align-items:center;justify-content:center;font-weight:800;
-    box-shadow:0 0 28px rgba(124,58,237,.55);
+    box-shadow:0 0 28px rgba(255,70,85,.45);
 }
-.brand span{color:#c084fc}
+.brand span{color:#ff4655}
 .menu{display:flex;gap:36px;font-size:14px;font-weight:600;color:#9ca3af}
-.menu a{transition:.2s;position:relative}
+.menu a{transition:.2s}
 .menu a:hover{color:#fff}
 .dc-btn{
-    background:linear-gradient(135deg,#7c3aed,#9333ea);
+    background:linear-gradient(135deg,#ff4655,#d92638);
     padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;
-    box-shadow:0 0 24px rgba(124,58,237,.45);transition:.25s;
+    box-shadow:0 0 24px rgba(255,70,85,.4);transition:.25s;
 }
-.dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(168,85,247,.65)}
-    .hero{padding:105px 24px 80px;text-align:center;max-width:940px;margin:0 auto}
+.dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(255,70,85,.65)}
+    .hero{padding:105px 24px 75px;text-align:center;max-width:940px;margin:0 auto}
 .live-pill{
     display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:99px;
     background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);
@@ -63,15 +63,15 @@ a{text-decoration:none;color:inherit}
     50%{transform:scale(1.4);opacity:.5}
 }
 .pulse{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981;animation:pulseDot 2s infinite}
-.hero h1{font-size:clamp(42px,6.5vw,70px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:26px}
-.grad{background:linear-gradient(90deg,#c084fc,#f472b6,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{font-size:clamp(42px,6.5vw,68px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:26px}
+.grad{background:linear-gradient(90deg,#ff4655,#fb7185,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:#9ca3af;font-size:18px;max-width:660px;margin:0 auto 44px;line-height:1.65}
 .cta-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .btn-main{
-    background:linear-gradient(135deg,#7c3aed,#db2777);padding:17px 40px;border-radius:14px;
-    font-weight:800;font-size:15px;box-shadow:0 12px 35px rgba(124,58,237,.5);transition:.25s;
+    background:linear-gradient(135deg,#ff4655,#9333ea);padding:17px 40px;border-radius:14px;
+    font-weight:800;font-size:15px;box-shadow:0 12px 35px rgba(255,70,85,.45);transition:.25s;
 }
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(219,39,119,.6)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(255,70,85,.6)}
 .btn-ghost{
     background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
     padding:17px 40px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s;
@@ -79,60 +79,63 @@ a{text-decoration:none;color:inherit}
 .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
     .stats-bar{
     margin-top:75px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-    background:linear-gradient(180deg,rgba(20,20,32,.85),rgba(12,12,20,.9));
+    background:linear-gradient(180deg,rgba(20,20,30,.85),rgba(12,12,18,.92));
     border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:30px;
-    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
 }
-.stat-item{position:relative}
-.stat-item h4{font-size:30px;font-weight:800;color:#fff;margin-bottom:4px}
-.stat-item span{font-size:12px;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.stat-item h4{font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.stat-item span{font-size:12px;color:#ff4655;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
 .sec{padding:85px 0}
 .sec-head{text-align:center;margin-bottom:56px}
-.sec-head small{color:#c084fc;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.sec-head h2{font-size:40px;font-weight:800;margin:10px 0 14px;letter-spacing:-1px}
+.sec-head small{color:#ff4655;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.sec-head h2{font-size:38px;font-weight:800;margin:10px 0 14px;letter-spacing:-1px}
 .sec-head p{color:#9ca3af;font-size:16px;max-width:580px;margin:0 auto}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.game-card{
-    background:rgba(15,15,24,.8);border:1px solid rgba(255,255,255,.08);
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.req-card{
+    background:rgba(15,15,22,.82);border:1px solid rgba(255,255,255,.08);
     border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;
     transition:.25s;
 }
-.game-card:hover{border-color:rgba(16,185,129,.45);transform:translateY(-3px)}
-.game-card strong{font-size:14px;font-weight:800;letter-spacing:.3px}
+.req-card:hover{border-color:rgba(255,70,85,.45);transform:translateY(-3px)}
+.req-card strong{font-size:14px;font-weight:800;letter-spacing:.3px}
+.badge-val{
+    background:rgba(255,70,85,.12);border:1px solid rgba(255,70,85,.35);
+    color:#fb7185;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;
+}
 .badge-ok{
     background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
     color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;
 }
     .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
 .feat-card{
-    background:linear-gradient(180deg,rgba(20,20,32,.75),rgba(12,12,20,.9));
+    background:linear-gradient(180deg,rgba(20,20,30,.75),rgba(12,12,18,.92));
     border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px;transition:.3s;
 }
-.feat-card:hover{border-color:rgba(168,85,247,.6);transform:translateY(-6px);box-shadow:0 20px 45px rgba(124,58,237,.25)}
+.feat-card:hover{border-color:rgba(255,70,85,.55);transform:translateY(-6px);box-shadow:0 20px 45px rgba(255,70,85,.18)}
 .feat-icon{
     width:50px;height:50px;border-radius:14px;
-    background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(219,39,119,.25));
-    border:1px solid rgba(168,85,247,.45);color:#d8b4fe;
+    background:linear-gradient(135deg,rgba(255,70,85,.25),rgba(147,51,234,.22));
+    border:1px solid rgba(255,70,85,.45);color:#fb7185;
     display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:22px;
 }
 .feat-card h3{font-size:20px;font-weight:800;margin-bottom:12px}
 .feat-card p{font-size:15px;color:#9ca3af;line-height:1.65}
 .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:36px;max-width:980px;margin:0 auto}
 .p-card{
-    background:linear-gradient(180deg,rgba(18,18,28,.85),rgba(10,10,16,.95));
+    background:linear-gradient(180deg,rgba(18,18,26,.88),rgba(10,10,15,.96));
     border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:42px;
     display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.3s;
 }
-.p-card:hover{transform:translateY(-7px);border-color:rgba(168,85,247,.55)}
+.p-card:hover{transform:translateY(-7px);border-color:rgba(255,70,85,.5)}
 .p-popular{
-    background:linear-gradient(180deg,rgba(124,58,237,.22) 0%,rgba(12,12,20,.96) 100%);
-    border:1px solid rgba(192,132,252,.75);box-shadow:0 0 55px rgba(124,58,237,.28);
+    background:linear-gradient(180deg,rgba(255,70,85,.16) 0%,rgba(12,12,18,.96) 100%);
+    border:1px solid rgba(255,70,85,.7);box-shadow:0 0 55px rgba(255,70,85,.22);
 }
     .ribbon{
     position:absolute;top:-15px;right:30px;
-    background:linear-gradient(90deg,#7c3aed,#db2777);padding:7px 18px;
+    background:linear-gradient(90deg,#ff4655,#9333ea);padding:7px 18px;
     border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.8px;
-    box-shadow:0 6px 20px rgba(219,39,119,.45);
+    box-shadow:0 6px 20px rgba(255,70,85,.45);
 }
 .p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .p-tag{font-size:12px;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:1.2px}
@@ -144,49 +147,48 @@ a{text-decoration:none;color:inherit}
 .p-price span{font-size:14px;color:#9ca3af}
 .p-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin-bottom:36px;font-size:15px;color:#e5e7eb}
 .p-list li{display:flex;align-items:center;gap:12px}
-.p-list i{font-style:normal;color:#c084fc;font-weight:800}
+.p-list i{font-style:normal;color:#ff4655;font-weight:800}
 .buy-btn{
     width:100%;padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.15);
     background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.25s;
 }
 .buy-btn:hover{background:rgba(255,255,255,.16)}
-.buy-pop{border:none;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 12px 30px rgba(124,58,237,.45)}
+.buy-pop{border:none;background:linear-gradient(135deg,#ff4655,#9333ea);box-shadow:0 12px 30px rgba(255,70,85,.45)}
 .buy-pop:hover{opacity:.93;transform:translateY(-2px)}
     .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:20px}
 .step-card{
-    background:rgba(15,15,24,.7);border:1px solid rgba(255,255,255,.07);
+    background:rgba(15,15,22,.75);border:1px solid rgba(255,255,255,.07);
     border-radius:20px;padding:28px;position:relative;
 }
-.step-num{font-size:12px;font-weight:800;color:#c084fc;letter-spacing:1.2px;margin-bottom:8px;display:block}
+.step-num{font-size:12px;font-weight:800;color:#ff4655;letter-spacing:1.2px;margin-bottom:8px;display:block}
 .step-card h4{font-size:18px;font-weight:800;margin-bottom:8px}
 .step-card p{font-size:14px;color:#9ca3af;line-height:1.6}
 .faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-details{background:rgba(15,15,24,.8);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;cursor:pointer;transition:.2s}
-details:hover{border-color:rgba(168,85,247,.45)}
+details{background:rgba(15,15,22,.82);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;cursor:pointer;transition:.2s}
+details:hover{border-color:rgba(255,70,85,.45)}
 summary{font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary span{color:#c084fc;font-size:22px;font-weight:800}
+summary span{color:#ff4655;font-size:22px;font-weight:800}
 details p{margin-top:14px;font-size:14px;color:#9ca3af;line-height:1.65}
 footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280}
 .foot-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal-card{background:#0d0d16;border:1px solid rgba(168,85,247,.55);border-radius:28px;max-width:440px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
+.modal-card{background:#0d0d14;border:1px solid rgba(255,70,85,.55);border-radius:28px;max-width:440px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
 .close-x{position:absolute;top:22px;right:26px;background:none;border:none;color:#9ca3af;font-size:28px;cursor:pointer}
 .close-x:hover{color:#fff}
 @media(max-width:768px){.menu{display:none}.stats-bar{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
-    <body>
+<body>
 <div class="ambient-light"></div>
 
 <nav>
     <div class="wrap nav-box">
         <a href="#" class="brand">
-            <div class="brand-icon">N</div>
-            <div>NEXUS<span>PERM</span></div>
+            <div class="brand-icon">O</div>
+            <div>OPEN<span>FLIX</span></div>
         </a>
         <div class="menu">
-            <a href="#durum">Oyun Durumu</a>
+            <a href="#uyumluluk">Sistem & Durum</a>
             <a href="#ozellikler">Özellikler</a>
             <a href="#nasil">Nasıl Çalışır?</a>
             <a href="#fiyatlar">Paketler</a>
@@ -199,14 +201,14 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 <header class="hero">
     <div class="live-pill">
         <span class="pulse"></span>
-        UNDETECTED • TÜM SİSTEMLER AKTİF
+        VALORANT VANGUARD • UNDETECTED
     </div>
     <h1>
-        Donanım Yasaklarını <br>
+        Valorant HWID Banlarını <br>
         <span class="grad">Kalıcı Olarak Kaldırın</span>
     </h1>
     <p>
-        Anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin. Bilgisayarı yeniden başlatsanız veya format atsanız dahi eski seriallerinize geri dönmez.
+        Windows 10 sistemler için özel geliştirilen OPENFLIX Perm Spoofer ile anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin.
     </p>
     <div class="cta-row">
         <a href="#fiyatlar" class="btn-main">Paketleri İncele</a>
@@ -215,42 +217,41 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 
     <div class="stats-bar">
         <div class="stat-item">
-            <h4>%100</h4>
-            <span>Kalıcı Serial Değişimi</span>
+            <h4>SADECE VALORANT</h4>
+            <span>Vanguard Tam Bypass</span>
         </div>
         <div class="stat-item">
-            <h4>7/24</h4>
-            <span>AnyDesk Kurulum Desteği</span>
+            <h4>WINDOWS 10</h4>
+            <span>1809 - 22H2 Tam Uyum</span>
         </div>
         <div class="stat-item">
-            <h4>WIN 10/11</h4>
-            <span>Tüm Sürümlerle Uyumlu</span>
+            <h4>%100 KALICI</h4>
+            <span>Format Sonrası Korunur</span>
         </div>
     </div>
 </header>
-
-        <section id="durum" class="sec wrap">
+<section id="uyumluluk" class="sec wrap">
     <div class="sec-head">
-        <small>CANLI DURUM</small>
-        <h2>Desteklenen Oyun & Anti-Cheat Sistemleri</h2>
-        <p>Tüm anti-cheat korumalarında anlık olarak test edilmiş ve sorunsuz çalışmaktadır.</p>
+        <small>SİSTEM & DURUM</small>
+        <h2>Uyumluluk ve Anlık Durum</h2>
+        <p>OPENFLIX Perm Spoofer yalnızca Valorant ve Windows 10 sistemler için optimize edilmiştir.</p>
     </div>
-    <div class="games-grid">
-        <div class="game-card">
-            <strong>VALORANT (VANGUARD)</strong>
+    <div class="req-grid">
+        <div class="req-card">
+            <strong>OYUN: VALORANT (VANGUARD)</strong>
             <span class="badge-ok">UNDETECTED</span>
         </div>
-        <div class="game-card">
-            <strong>FORTNITE / RUST (EAC)</strong>
-            <span class="badge-ok">UNDETECTED</span>
+        <div class="req-card">
+            <strong>İŞLETİM SİSTEMİ: WINDOWS 10</strong>
+            <span class="badge-val">SADECE WIN 10</span>
         </div>
-        <div class="game-card">
-            <strong>RAINBOW SIX / TARKOV (BE)</strong>
-            <span class="badge-ok">UNDETECTED</span>
+        <div class="req-card">
+            <strong>HATA ÇÖZÜMÜ: VAN 152 / VAL 5</strong>
+            <span class="badge-ok">AKTİF</span>
         </div>
-        <div class="game-card">
-            <strong>FIVEM / APEX LEGENDS</strong>
-            <span class="badge-ok">UNDETECTED</span>
+        <div class="req-card">
+            <strong>TPM 2.0 & SECURE BOOT</strong>
+            <span class="badge-ok">BYPASS AKTİF</span>
         </div>
     </div>
 </section>
@@ -258,19 +259,19 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 <section id="ozellikler" class="sec wrap">
     <div class="sec-head">
         <small>ÖZELLİKLER</small>
-        <h2>Neden Bizi Tercih Etmelisiniz?</h2>
-        <p>Sisteminize zarar vermeden çalışan gelişmiş ve kalıcı altyapı.</p>
+        <h2>Neden OPENFLIX Tercih Etmelisiniz?</h2>
+        <p>Sadece Valorant motoruna odaklanan yüksek güvenlikli ve kalıcı altyapı.</p>
     </div>
     <div class="feat-grid">
         <div class="feat-card">
             <div class="feat-icon">01</div>
             <h3>Tüm Anakartlarla Uyumlu</h3>
-            <p>ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil her sistemde sorunsuz çalışır.</p>
+            <p>ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil Windows 10 kurulu her sistemde sorunsuz çalışır.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">02</div>
-            <h3>TPM 2.0 & HVCI Bypass</h3>
-            <p>VAN 152, VAL 5 ve TPM/Secure Boot hatalarını ekstra hiçbir programa gerek kalmadan otomatik çözer.</p>
+            <h3>Vanguard & TPM Bypass</h3>
+            <p>VAN 152, VAL 5 ve TPM/HVCI uyarılarını ekstra hiçbir programa gerek kalmadan doğrudan çekirdek seviyesinde çözer.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">03</div>
@@ -279,12 +280,11 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
         </div>
     </div>
 </section>
-
-        <section id="nasil" class="sec wrap">
+<section id="nasil" class="sec wrap">
     <div class="sec-head">
         <small>SÜREÇ</small>
         <h2>3 Adımda Nasıl Çalışır?</h2>
-        <p>Dakikalar içinde donanım yasaklarınızdan kurtulun ve oyuna geri dönün.</p>
+        <p>Dakikalar içinde Valorant donanım yasaklarınızdan kurtulun ve oyuna geri dönün.</p>
     </div>
     <div class="steps-grid">
         <div class="step-card">
@@ -294,13 +294,13 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
         </div>
         <div class="step-card">
             <span class="step-num">ADIM 02</span>
-            <h4>Hazırlık & Kurulum</h4>
+            <h4>Windows 10 Hazırlık & Kurulum</h4>
             <p>Ekibimiz AnyDesk üzerinden bağlanarak gerekli temizlik ve seri numarası yenileme işlemlerini eksiksiz uygular.</p>
         </div>
         <div class="step-card">
             <span class="step-num">ADIM 03</span>
             <h4>Kalıcı Olarak Oyuna Dön</h4>
-            <p>Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp sorunsuz giriş yapın.</p>
+            <p>Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp Valorant'a sorunsuz giriş yapın.</p>
         </div>
     </div>
 </section>
@@ -308,53 +308,54 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 <section id="fiyatlar" class="sec wrap">
     <div class="sec-head">
         <small>FİYATLANDIRMA</small>
-        <h2>Perm Spoofer Paketleri</h2>
-        <p>İhtiyacınıza uygun kalıcı paketi seçin ve oyuna dakikalar içinde geri dönün.</p>
+        <h2>Valorant Perm Spoofer Paketleri</h2>
+        <p>Yalnızca Windows 10 sistemler için geçerlidir. İhtiyacınıza uygun kalıcı paketi seçin.</p>
     </div>
     <div class="pricing-grid">
         <div class="p-card">
             <div>
                 <div class="p-top">
                     <span class="p-tag">Tek Seferlik</span>
-                    <span class="p-pill">1 Kullanım</span>
+                    <span class="p-pill">1 Kullanım • Win 10</span>
                 </div>
                 <h3>One-Time Perm Spoofer</h3>
-                <p class="p-sub">Tek seferlik donanım banı kaldırma işlemi için idealdir.</p>
+                <p class="p-sub">Valorant için tek seferlik donanım banı kaldırma işlemi.</p>
                 <div class="p-price">
                     <b>450₺</b>
                     <span>/ tek seferlik ödeme</span>
                 </div>
                 <ul class="p-list">
-                    <li><i>✓</i> Kalıcı (Permanent) Serial Değişimi</li>
-                    <li><i>✓</i> Derin Sistem Temizleyici (Cleaner)</li>
-                    <li><i>✓</i> TPM & Secure Boot Bypass Dahil</li>
+                    <li><i>✓</i> Valorant (Vanguard) Kalıcı Serial Değişimi</li>
+                    <li><i>✓</i> Derin Sistem Temizleyici (Cleaner) Dahil</li>
+                    <li><i>✓</i> TPM 2.0 & Secure Boot Bypass</li>
+                    <li><i>✓</i> Sadece Windows 10 (1809 - 22H2) Desteği</li>
                     <li><i>✓</i> AnyDesk Ücretsiz Kurulum Desteği</li>
                 </ul>
             </div>
-            <button class="buy-btn" onclick="openModal('One-Time Perm Spoofer', '450₺')">One-Time Satın Al</button>
+            <button class="buy-btn" onclick="openModal('One-Time Perm Spoofer (Valorant)', '450₺')">One-Time Satın Al</button>
         </div>
-
                 <div class="p-card p-popular">
             <div class="ribbon">EN ÇOK TERCİH EDİLEN</div>
             <div>
                 <div class="p-top">
-                    <span class="p-tag" style="color:#c084fc;">Sınırsız Erişim</span>
-                    <span class="p-pill" style="background:rgba(168,85,247,.22);color:#f3e8ff;">Ömür Boyu</span>
+                    <span class="p-tag" style="color:#fb7185;">Sınırsız Erişim</span>
+                    <span class="p-pill" style="background:rgba(255,70,85,.2);color:#fecdd3;">Ömür Boyu • Win 10</span>
                 </div>
                 <h3>Lifetime Perm Spoofer</h3>
-                <p class="p-sub">İstediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
+                <p class="p-sub">Valorant için istediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
                 <div class="p-price">
                     <b>1.100₺</b>
                     <span>/ tek seferlik ödeme</span>
                 </div>
                 <ul class="p-list">
-                    <li><i>✓</i> <strong>Sınırsız</strong> Spoof & Cleaner Hakkı</li>
-                    <li><i>✓</i> Tüm Gelecek Güncellemelere Erişim</li>
-                    <li><i>✓</i> TPM & Secure Boot Bypass Dahil</li>
+                    <li><i>✓</i> <strong>Sınırsız</strong> Valorant Spoof & Cleaner Hakkı</li>
+                    <li><i>✓</i> Tüm Vanguard Güncellemelerine Erişim</li>
+                    <li><i>✓</i> TPM 2.0 & Secure Boot Bypass</li>
+                    <li><i>✓</i> Sadece Windows 10 (1809 - 22H2) Desteği</li>
                     <li><i>✓</i> 7/24 VIP Öncelikli Destek Hattı</li>
                 </ul>
             </div>
-            <button class="buy-btn buy-pop" onclick="openModal('Lifetime Perm Spoofer', '1.100₺')">Lifetime Satın Al</button>
+            <button class="buy-btn buy-pop" onclick="openModal('Lifetime Perm Spoofer (Valorant)', '1.100₺')">Lifetime Satın Al</button>
         </div>
     </div>
 </section>
@@ -366,12 +367,16 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
     </div>
     <div class="faq-list">
         <details>
-            <summary>Format ve BIOS güncellemesi gerekiyor mu? <span>+</span></summary>
-            <p>Kalıcı (Permanent) işlemin kusursuz sonuç vermesi için temiz bir Windows kurulumu ve BIOS sürüm değişikliği gerekir. Tüm adımlarda ekibimiz size yardımcı olur.</p>
+            <summary>Windows 11 işletim sisteminde çalışır mı? <span>+</span></summary>
+            <p>Hayır. OPENFLIX Perm Spoofer yalnızca Windows 10 (1809 - 22H2 arası tüm sürümler) ile uyumludur. Windows 11 kullanıyorsanız işlem öncesi Windows 10 kurulumu yapmanız gerekir.</p>
         </details>
         <details>
-            <summary>Bilgisayarı yeniden başlatınca serialler eski haline döner mi? <span>+</span></summary>
-            <p>Hayır. Ürünümüz kalıcı (Perm) olarak çalışır; bilgisayarı kapatsanız veya format atsanız dahi yeni serialleriniz sabit kalır.</p>
+            <summary>Hangi oyunlar için geçerlidir? <span>+</span></summary>
+            <p>Ürünümüz yalnızca Valorant (Riot Vanguard) donanım yasaklarını (VAN 152, VAL 5 vb.) kalıcı olarak kaldırmak üzere geliştirilmiştir.</p>
+        </details>
+        <details>
+            <summary>Bilgisayarı yeniden başlatınca veya format atınca serialler eski haline döner mi? <span>+</span></summary>
+            <p>Hayır. Ürünümüz kalıcı (Permanent) olarak çalışır; bilgisayarı yeniden başlatsanız veya tekrar Windows 10 formatı atsanız dahi yeni serialleriniz korunur.</p>
         </details>
         <details>
             <summary>Ödeme sonrası teslimat ne kadar sürer? <span>+</span></summary>
@@ -382,9 +387,9 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 
 <footer>
     <div class="wrap foot-box">
-        <div><strong style="color:#fff;">NEXUS<span style="color:#c084fc;">PERM</span></strong> • Tüm hakları saklıdır © 2026</div>
+        <div><strong style="color:#fff;">OPEN<span style="color:#ff4655;">FLIX</span></strong> • Tüm hakları saklıdır © 2026</div>
         <div style="display:flex;gap:26px;">
-            <a href="#durum">Durum</a>
+            <a href="#uyumluluk">Sistem & Durum</a>
             <a href="#nasil">Nasıl Çalışır?</a>
             <a href="#fiyatlar">Paketler</a>
             <a href="#sss">S.S.S</a>
@@ -396,14 +401,14 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px
 <div id="buyModal" class="modal">
     <div class="modal-card">
         <button class="close-x" onclick="closeModal()">&times;</button>
-        <div style="font-size:12px;font-weight:800;color:#c084fc;text-transform:uppercase;letter-spacing:1.2px;">Sipariş Özeti</div>
+        <div style="font-size:12px;font-weight:800;color:#ff4655;text-transform:uppercase;letter-spacing:1.2px;">Sipariş Özeti</div>
         <h3 id="modalProduct" style="font-size:24px;font-weight:800;margin:8px 0 22px;">Ürün Adı</h3>
         <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
             <span style="font-size:14px;color:#9ca3af;">Ödenecek Tutar:</span>
-            <span id="modalPrice" style="font-size:26px;font-weight:800;color:#c084fc;">0₺</span>
+            <span id="modalPrice" style="font-size:26px;font-weight:800;color:#ff4655;">0₺</span>
         </div>
         <p style="font-size:13px;color:#9ca3af;line-height:1.65;margin-bottom:24px;">
-            Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak ve anında kurulum desteği almak için Discord sunucumuzdan bilet (ticket) oluşturun.
+            Yalnızca Windows 10 ve Valorant için geçerlidir. Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak için Discord sunucumuzdan bilet (ticket) oluşturun.
         </p>
         <a href="https://discord.com" target="_blank" class="btn-main" style="display:block;text-align:center;width:100%;">
             Discord Sunucusuna Git
