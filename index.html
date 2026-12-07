@@ -1,277 +1,299 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXUS PERM | Kalıcı HWID & Spoofer Çözümleri</title>
-    <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #050508;
             color: #ffffff;
+            line-height: 1.6;
             overflow-x: hidden;
-        }
-        .bg-grid {
-            background-size: 40px 40px;
             background-image: 
+                radial-gradient(ellipse 65% 40% at 50% 0%, rgba(139, 92, 246, 0.28), transparent 70%),
                 linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
         }
-        .glow-top {
-            background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(139, 92, 246, 0.28), transparent 70%);
-        }
-        .glass-card {
-            background: rgba(15, 15, 23, 0.7);
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        nav {
+            position: sticky; top: 0; z-index: 40;
+            background: rgba(5, 5, 8, 0.85);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
-        .glass-card:hover {
-            border-color: rgba(139, 92, 246, 0.55);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px -10px rgba(139, 92, 246, 0.25);
+        .nav-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+        .logo-box {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #7c3aed, #c026d3);
+            display: flex; align-items: center; justify-content: center; font-weight: 800;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
         }
+        .logo span { color: #a78bfa; }
+        .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: #9ca3af; }
+        .nav-links a:hover { color: #ffffff; }
+        .btn-discord {
+            background: #7c3aed; color: #fff; font-size: 14px; font-weight: 600;
+            padding: 10px 20px; border-radius: 10px; transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+        .btn-discord:hover { background: #8b5cf6; }
+                header { text-align: center; padding: 85px 20px 60px; max-width: 850px; margin: 0 auto; }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 7px 16px; border-radius: 999px;
+            background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #34d399; font-size: 12px; font-weight: 700; margin-bottom: 28px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+        h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 800; line-height: 1.15; margin-bottom: 22px; letter-spacing: -0.02em; }
+        .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, #e879f9, #818cf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-desc { color: #9ca3af; font-size: 17px; max-width: 620px; margin: 0 auto 38px; }
+        .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(90deg, #7c3aed, #c026d3); color: #fff;
+            font-weight: 700; font-size: 15px; padding: 15px 32px; border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35); transition: 0.25s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff; font-weight: 600; font-size: 15px; padding: 15px 32px; border-radius: 12px; transition: 0.25s;
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+        .game-bar {
+            margin-top: 60px; background: rgba(15, 15, 23, 0.75); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px; padding: 18px 24px; display: flex; justify-content: space-around;
+            flex-wrap: wrap; gap: 16px; font-size: 12px; font-weight: 700;
+        }
+        .game-item { display: flex; align-items: center; gap: 8px; color: #d1d5db; }
+        .tag-active { background: rgba(16, 185, 129, 0.12); color: #34d399; padding: 2px 8px; border-radius: 6px; }
+                section { padding: 70px 0; }
+        .section-title { text-align: center; margin-bottom: 48px; }
+        .section-title h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        .section-title p { color: #9ca3af; font-size: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 880px; margin: 0 auto; }
+        .card { background: rgba(15, 15, 23, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 32px; transition: 0.3s; }
+        .card:hover { border-color: rgba(139, 92, 246, 0.5); transform: translateY(-4px); }
+        .num-badge {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #a78bfa; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 20px;
+        }
+        .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+        .card p { font-size: 14px; color: #9ca3af; }
+        .price-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; }
         .popular-card {
-            background: linear-gradient(180deg, rgba(139, 92, 246, 0.12) 0%, rgba(15, 15, 23, 0.85) 100%);
-            border: 1px solid rgba(139, 92, 246, 0.65);
-            box-shadow: 0 0 35px rgba(139, 92, 246, 0.18);
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.14) 0%, rgba(15, 15, 23, 0.9) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.65); box-shadow: 0 0 35px rgba(139, 92, 246, 0.18);
         }
-        .popular-card:hover {
-            box-shadow: 0 20px 45px -10px rgba(139, 92, 246, 0.4);
+        .popular-ribbon {
+            position: absolute; top: -13px; right: 24px;
+            background: linear-gradient(90deg, #7c3aed, #c026d3); color: #fff;
+            font-size: 11px; font-weight: 800; padding: 5px 14px; border-radius: 999px;
+                    .plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .plan-label { font-size: 12px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; }
+        .plan-pill { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: #d1d5db; }
+        .price-box { margin: 24px 0; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .price-amount { font-size: 40px; font-weight: 800; }
+        .price-sub { font-size: 13px; color: #9ca3af; }
+        .feature-list { list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: #d1d5db; }
+        .feature-list li { display: flex; align-items: center; gap: 10px; }
+        .check { color: #a78bfa; font-weight: 800; }
+        .btn-buy {
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.08); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.25s;
         }
+        .btn-buy:hover { background: rgba(255, 255, 255, 0.15); }
+        .btn-buy-popular { border: none; background: linear-gradient(90deg, #7c3aed, #c026d3); box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35); }
+        .btn-buy-popular:hover { opacity: 0.92; }
+        .faq-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        details { background: rgba(15, 15, 23, 0.75); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 20px 24px; cursor: pointer; }
+        summary { font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details p { margin-top: 12px; font-size: 14px; color: #9ca3af; }
+        footer { border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 30px 0; margin-top: 40px; font-size: 13px; color: #6b7280; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+        .modal-box { background: #0f0f17; border: 1px solid rgba(139, 92, 246, 0.45); border-radius: 24px; max-width: 420px; width: 100%; padding: 30px; position: relative; }
+        .modal-close { position: absolute; top: 20px; right: 22px; background: none; border: none; color: #9ca3af; font-size: 26px; cursor: pointer; }
+        @media (max-width: 768px) { .nav-links { display: none; } }
     </style>
 </head>
-<body class="bg-grid glow-top min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
 
-    <nav class="border-b border-white/5 bg-[#050508]/80 backdrop-blur-xl sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-violet-600/30 group-hover:scale-105 transition">
-                    N
-                </div>
-                <span class="font-extrabold text-xl tracking-tight">NEXUS<span class="text-violet-400">PERM</span></span>
+    <body>
+
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-box">N</div>
+                <div>NEXUS<span>PERM</span></div>
             </a>
-
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-                <a href="#durum" class="hover:text-white transition">Durum</a>
-                <a href="#ozellikler" class="hover:text-white transition">Özellikler</a>
-                <a href="#fiyatlar" class="hover:text-white transition">Paketler</a>
-                <a href="#sss" class="hover:text-white transition">S.S.S</a>
+            <div class="nav-links">
+                <a href="#durum">Durum</a>
+                <a href="#ozellikler">Özellikler</a>
+                <a href="#fiyatlar">Paketler</a>
+                <a href="#sss">S.S.S</a>
             </div>
-
-            <a href="https://discord.com" target="_blank" class="bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-lg shadow-violet-600/25 flex items-center gap-2">
-                <span>Discord</span>
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-            </a>
+            <a href="https://discord.com" target="_blank" class="btn-discord">Discord Katıl</a>
         </div>
     </nav>
 
-    <header class="max-w-5xl mx-auto px-4 pt-20 pb-14 text-center">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold tracking-wide mb-7">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            UNDETECTED • SON GÜNCELLEME: AKTİF
+    <header>
+        <div class="status-badge">
+            <span class="dot"></span>
+            UNDETECTED • TÜM OYUNLAR AKTİF
         </div>
-
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-[1.12]">
+        <h1>
             Donanım Yasaklarını <br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400">
-                Kalıcı Olarak Sıfırlayın
-            </span>
+            <span class="gradient-text">Kalıcı Olarak Sıfırlayın</span>
         </h1>
-
-        <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p class="hero-desc">
             Anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak değiştirin. Format atsanız bile eski seriallerinize geri dönmez.
         </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="#fiyatlar" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold px-8 py-4 rounded-xl transition shadow-xl shadow-violet-600/30">
-                Hemen Satın Al
-            </a>
-            <a href="#ozellikler" class="glass-card text-white font-semibold px-8 py-4 rounded-xl">
-                Özellikleri İncele
-            </a>
+        <div class="hero-buttons">
+            <a href="#fiyatlar" class="btn-primary">Paketleri İncele</a>
+            <a href="#ozellikler" class="btn-secondary">Nasıl Çalışır?</a>
         </div>
 
-        <div id="durum" class="mt-16 glass-card rounded-2xl p-4 max-w-3xl mx-auto flex flex-wrap items-center justify-around gap-4 text-xs font-semibold">
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="text-gray-300">VANGUARD (VALORANT)</span>
-                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="text-gray-300">EASY ANTI-CHEAT</span>
-                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="text-gray-300">BATTLEYE</span>
-                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
-            </div>
+        <div id="durum" class="game-bar">
+            <div class="game-item"><span class="dot"></span> VANGUARD (VALORANT) <span class="tag-active">AKTİF</span></div>
+            <div class="game-item"><span class="dot"></span> EASY ANTI-CHEAT <span class="tag-active">AKTİF</span></div>
+            <div class="game-item"><span class="dot"></span> BATTLEYE <span class="tag-active">AKTİF</span></div>
         </div>
     </header>
 
-     <section id="ozellikler" class="max-w-6xl mx-auto px-4 py-16">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-extrabold mb-3">Neden Bizi Seçmelisiniz?</h2>
-            <p class="text-gray-400 text-sm">Sisteminize zarar vermeden çalışan güvenli ve kalıcı altyapı.</p>
+            <section id="ozellikler" class="container">
+        <div class="section-title">
+            <h2>Neden Bizi Seçmelisiniz?</h2>
+            <p>Sisteminize zarar vermeden çalışan güvenli ve kalıcı altyapı.</p>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="glass-card p-7 rounded-2xl">
-                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
-                    01
-                </div>
-                <h3 class="text-lg font-bold mb-2">Tüm Anakartlarla Uyumlu</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil her sistemde sorunsuz çalışır.</p>
+        <div class="grid-3">
+            <div class="card">
+                <div class="num-badge">01</div>
+                <h3>Tüm Anakartlarla Uyumlu</h3>
+                <p>ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil her sistemde sorunsuz çalışır.</p>
             </div>
-
-            <div class="glass-card p-7 rounded-2xl">
-                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
-                    02
-                </div>
-                <h3 class="text-lg font-bold mb-2">TPM 2.0 & HVCI Bypass</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">VAN 152, VAL 5 ve TPM/Secure Boot hatalarını ekstra hiçbir programa gerek kalmadan otomatik çözer.</p>
+            <div class="card">
+                <div class="num-badge">02</div>
+                <h3>TPM 2.0 & HVCI Bypass</h3>
+                <p>VAN 152, VAL 5 ve TPM/Secure Boot hatalarını ekstra hiçbir programa gerek kalmadan otomatik çözer.</p>
             </div>
-
-            <div class="glass-card p-7 rounded-2xl">
-                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
-                    03
-                </div>
-                <h3 class="text-lg font-bold mb-2">Birebir Kurulum Desteği</h3>
-                <p class="text-sm text-gray-400 leading-relaxed">Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.</p>
+            <div class="card">
+                <div class="num-badge">03</div>
+                <h3>Birebir Kurulum Desteği</h3>
+                <p>Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.</p>
             </div>
         </div>
     </section>
 
-    <section id="fiyatlar" class="max-w-4xl mx-auto px-4 py-16">
-        <div class="text-center mb-14">
-            <span class="text-violet-400 text-xs font-bold uppercase tracking-widest">Fiyatlandırma</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">Perm Spoofer Paketleri</h2>
-            <p class="text-gray-400 text-sm">Size en uygun paketi seçin ve oyuna dakikalar içinde geri dönün.</p>
+    <section id="fiyatlar" class="container">
+        <div class="section-title">
+            <h2>Perm Spoofer Paketleri</h2>
+            <p>Size en uygun paketi seçin ve oyuna dakikalar içinde geri dönün.</p>
         </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-stretch">
-            <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+        <div class="grid-2">
+            <div class="card price-card">
                 <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Tek Seferlik</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-white/5 text-gray-300 border border-white/10">1 Kullanım</span>
+                    <div class="plan-top">
+                        <span class="plan-label">Tek Seferlik</span>
+                        <span class="plan-pill">1 Kullanım</span>
                     </div>
-                    <h3 class="text-2xl font-extrabold mb-2">One-Time Perm Spoofer</h3>
-                    <p class="text-xs text-gray-400">Tek seferlik ban kaldırma işlemi için idealdir.</p>
-                    
-                    <div class="flex items-baseline gap-1.5 my-7 pb-7 border-b border-white/10">
-                        <span class="text-4xl font-extrabold text-white">450₺</span>
-                        <span class="text-xs text-gray-400">/ tek seferlik ödeme</span>
+                    <h3>One-Time Perm Spoofer</h3>
+                    <p>Tek seferlik ban kaldırma işlemi için idealdir.</p>
+                    <div class="price-box">
+                        <span class="price-amount">450₺</span>
+                        <span class="price-sub">/ tek seferlik ödeme</span>
                     </div>
-
-                    <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
-                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> Kalıcı (Permanent) Serial Değişimi</li>
-                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> Derin Sistem Temizleyici (Cleaner)</li>
-                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> TPM & Secure Boot Bypass Dahil</li>
-                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> AnyDesk Ücretsiz Kurulum Desteği</li>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Kalıcı (Permanent) Serial Değişimi</li>
+                        <li><span class="check">✓</span> Derin Sistem Temizleyici (Cleaner)</li>
+                        <li><span class="check">✓</span> TPM & Secure Boot Bypass Dahil</li>
+                        <li><span class="check">✓</span> AnyDesk Ücretsiz Kurulum Desteği</li>
                     </ul>
                 </div>
-                <button onclick="openModal('One-Time Perm Spoofer', '450₺')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 font-bold text-sm transition cursor-pointer">
-                    One-Time Satın Al
-                </button>
+                <button class="btn-buy" onclick="openModal('One-Time Perm Spoofer', '450₺')">One-Time Satın Al</button>
             </div>
 
-            <div class="glass-card popular-card p-8 rounded-3xl flex flex-col justify-between relative">
-                <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-lg">
-                    EN ÇOK TERCİH EDİLEN
-                </div>
-
+                        <div class="card price-card popular-card">
+                <div class="popular-ribbon">EN ÇOK TERCİH EDİLEN</div>
                 <div>
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xs font-bold text-violet-400 uppercase tracking-wider">Sınırsız Erişim</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">Ömür Boyu</span>
+                    <div class="plan-top">
+                        <span class="plan-label" style="color:#a78bfa;">Sınırsız Erişim</span>
+                        <span class="plan-pill" style="background:rgba(139,92,246,0.2); color:#c4b5fd;">Ömür Boyu</span>
                     </div>
-                    <h3 class="text-2xl font-extrabold mb-2">Lifetime Perm Spoofer</h3>
-                    <p class="text-xs text-gray-400">İstediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
-
-                    <div class="flex items-baseline gap-1.5 my-7 pb-7 border-b border-white/10">
-                        <span class="text-4xl font-extrabold text-white">1.100₺</span>
-                        <span class="text-xs text-gray-400">/ tek seferlik ödeme</span>
+                    <h3>Lifetime Perm Spoofer</h3>
+                    <p>İstediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
+                    <div class="price-box">
+                        <span class="price-amount">1.100₺</span>
+                        <span class="price-sub">/ tek seferlik ödeme</span>
                     </div>
-
-                    <ul class="space-y-3.5 text-sm text-gray-200 mb-8">
-                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> <strong>Sınırsız</strong> Spoof & Cleaner Hakkı</li>
-                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> Tüm Gelecek Güncellemelere Erişim</li>
-                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> TPM & Secure Boot Bypass Dahil</li>
-                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> 7/24 VIP Öncelikli Destek Hattı</li>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> <strong>Sınırsız</strong> Spoof & Cleaner Hakkı</li>
+                        <li><span class="check">✓</span> Tüm Gelecek Güncellemelere Erişim</li>
+                        <li><span class="check">✓</span> TPM & Secure Boot Bypass Dahil</li>
+                        <li><span class="check">✓</span> 7/24 VIP Öncelikli Destek Hattı</li>
                     </ul>
                 </div>
-                <button onclick="openModal('Lifetime Perm Spoofer', '1.100₺')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-bold text-sm transition shadow-lg shadow-violet-600/30 cursor-pointer">
-                    Lifetime Satın Al
-                </button>
+                <button class="btn-buy btn-buy-popular" onclick="openModal('Lifetime Perm Spoofer', '1.100₺')">Lifetime Satın Al</button>
             </div>
         </div>
     </section>
 
-       <section id="sss" class="max-w-3xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">Sıkça Sorulan Sorular</h2>
-        <div class="space-y-3.5">
-            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm flex justify-between items-center list-none">
-                    <span>Format ve BIOS güncellemesi gerekiyor mu?</span>
-                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
-                </summary>
-                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Kalıcı (Permanent) işlemin kusursuz sonuç vermesi için temiz bir Windows kurulumu ve BIOS sürüm değişikliği gerekir. Tüm adımlarda ekibimiz size yardımcı olur.</p>
+    <section id="sss" class="container">
+        <div class="section-title">
+            <h2>Sıkça Sorulan Sorular</h2>
+        </div>
+        <div class="faq-wrap">
+            <details>
+                <summary>Format ve BIOS güncellemesi gerekiyor mu? <span>+</span></summary>
+                <p>Kalıcı (Permanent) işlemin kusursuz sonuç vermesi için temiz bir Windows kurulumu ve BIOS sürüm değişikliği gerekir. Tüm adımlarda ekibimiz size yardımcı olur.</p>
             </details>
-
-            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm flex justify-between items-center list-none">
-                    <span>Bilgisayarı yeniden başlatınca serialler eski haline döner mi?</span>
-                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
-                </summary>
-                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Hayır. Ürünümüz kalıcı (Perm) olarak çalışır; bilgisayarı kapatsanız veya format atsanız dahi yeni serialleriniz sabit kalır.</p>
+            <details>
+                <summary>Bilgisayarı yeniden başlatınca serialler eski haline döner mi? <span>+</span></summary>
+                <p>Hayır. Ürünümüz kalıcı (Perm) olarak çalışır; bilgisayarı kapatsanız veya format atsanız dahi yeni serialleriniz sabit kalır.</p>
             </details>
-
-            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
-                <summary class="font-bold text-sm flex justify-between items-center list-none">
-                    <span>Ödeme sonrası teslimat ne kadar sürer?</span>
-                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
-                </summary>
-                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.</p>
+            <details>
+                <summary>Ödeme sonrası teslimat ne kadar sürer? <span>+</span></summary>
+                <p>Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.</p>
             </details>
         </div>
     </section>
 
-    <footer class="border-t border-white/5 bg-[#040406] py-8 mt-12">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-gray-300">NEXUS<span class="text-violet-400">PERM</span></span>
-                <span>• Tüm hakları saklıdır © 2026</span>
-            </div>
-            <div class="flex items-center gap-6">
-                <a href="#fiyatlar" class="hover:text-gray-300 transition">Paketler</a>
-                <a href="#sss" class="hover:text-gray-300 transition">S.S.S</a>
-                <a href="https://discord.com" target="_blank" class="hover:text-gray-300 transition">Discord Destek</a>
+            <footer>
+        <div class="container footer-inner">
+            <div><strong style="color:#fff;">NEXUS<span style="color:#a78bfa;">PERM</span></strong> • Tüm hakları saklıdır © 2026</div>
+            <div style="display:flex; gap:20px;">
+                <a href="#fiyatlar">Paketler</a>
+                <a href="#sss">S.S.S</a>
+                <a href="https://discord.com" target="_blank">Discord Destek</a>
             </div>
         </div>
     </footer>
 
-    <div id="buyModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-        <div class="glass-card max-w-md w-full p-7 rounded-3xl border border-violet-500/40 relative">
-            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
-            
-            <span class="text-xs font-bold text-violet-400 uppercase tracking-wider">Sipariş Özeti</span>
-            <h3 class="text-xl font-extrabold mt-1 mb-5" id="modalProduct">Ürün Adı</h3>
-            
-            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl mb-5 flex justify-between items-center">
-                <span class="text-sm text-gray-400">Ödenecek Tutar:</span>
-                <span class="text-2xl font-extrabold text-violet-400" id="modalPrice">0₺</span>
+    <div id="buyModal" class="modal-bg">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div style="font-size:12px; font-weight:700; color:#a78bfa; text-transform:uppercase;">Sipariş Özeti</div>
+            <h3 id="modalProduct" style="font-size:22px; font-weight:800; margin:6px 0 20px;">Ürün Adı</h3>
+            <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:16px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <span style="font-size:14px; color:#9ca3af;">Ödenecek Tutar:</span>
+                <span id="modalPrice" style="font-size:24px; font-weight:800; color:#a78bfa;">0₺</span>
             </div>
-
-            <p class="text-xs text-gray-400 leading-relaxed mb-6">
+            <p style="font-size:13px; color:#9ca3af; margin-bottom:22px;">
                 Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak ve anında kurulum desteği almak için Discord sunucumuzdan bilet (ticket) oluşturun.
             </p>
-
-            <a href="https://discord.com" target="_blank" class="block text-center w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-bold text-sm transition shadow-lg shadow-violet-600/30">
+            <a href="https://discord.com" target="_blank" class="btn-primary" style="display:block; text-align:center; width:100%;">
                 Discord Sunucusuna Git
             </a>
         </div>
@@ -281,18 +303,13 @@
         function openModal(product, price) {
             document.getElementById('modalProduct').innerText = product;
             document.getElementById('modalPrice').innerText = price;
-            document.getElementById('buyModal').classList.remove('hidden');
-            document.getElementById('buyModal').classList.add('flex');
+            document.getElementById('buyModal').style.display = 'flex';
         }
         function closeModal() {
-            document.getElementById('buyModal').classList.add('hidden');
-            document.getElementById('buyModal').classList.remove('flex');
+            document.getElementById('buyModal').style.display = 'none';
         }
-        window.onclick = function(event) {
-            const modal = document.getElementById('buyModal');
-            if (event.target === modal) {
-                closeModal();
-            }
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('buyModal')) closeModal();
         }
     </script>
 </body>
