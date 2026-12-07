@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,7 @@
 <body class="antialiased selection:bg-indigo-500 selection:text-white">
 
     <!-- Üst Menü (Navbar) -->
-    <nav class="fixed w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+    <nav class="fixed w-full z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="#" class="text-2xl font-extrabold tracking-tight">
                 OPENFLIX <span class="text-indigo-500">SOFTWARE</span>
@@ -62,7 +62,7 @@
         </div>
     </header>
 
-<!-- Özellikler Bölümü -->
+    <!-- Özellikler Bölümü -->
     <section id="ozellikler" class="py-20 px-6 max-w-6xl mx-auto">
         <div class="text-center mb-16">
             <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Neden Openflix Software?</h2>
@@ -130,9 +130,9 @@
                     </ul>
                 </div>
 
-                <a href="#iletisim" class="block text-center w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold transition">
+                <button onclick="openModal('One-Time Lisans', '$29')" class="w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold transition cursor-pointer">
                     One-Time Satın Al
-                </a>
+                </button>
             </div>
 
             <!-- Ürün 2: Lifetime -->
@@ -166,83 +166,46 @@
                     </ul>
                 </div>
 
-                <a href="#iletisim" class="block text-center w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
-                    Lifetime Satın Al
-                </a>
-            </div>
-        </div>
-    </section>
+Kodu dikkatli kullanın.
+Lifetime Satın Al
 
-    <!-- Sıkça Sorulan Sorular -->
-    <section id="sss" class="py-20 px-6 max-w-4xl mx-auto">
-        <h2 class="text-3xl font-extrabold tracking-tight text-center mb-12">Sıkça Sorulan Sorular</h2>
-        <div class="space-y-4">
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                <h3 class="font-bold text-lg mb-2">One-Time ve Lifetime arasındaki fark nedir?</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">One-Time tek seferlik kullanım içindir; Lifetime ise ömür boyu erişim, tüm yeni güncellemeler ve öncelikli destek avantajı sunar.</p>
-            </div>
-            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6">
-                <h3 class="font-bold text-lg mb-2">Satın alma sonrasında teslimat nasıl yapılıyor?</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Ödeme sonrasında lisans bilgileriniz ve kurulum adımları en kısa sürede tarafınıza iletilir.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Alt Bilgi (Footer) -->
-    <footer id="iletisim" class="border-t border-zinc-900 py-12 px-6 text-center text-zinc-500 text-sm">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="font-bold text-zinc-300">OPENFLIX <span class="text-indigo-500">SOFTWARE</span></div>
-            <div>© 2026 Openflix Software. Tüm hakları saklıdır.</div>
-        </div>
-    </footer>
+Sıkça Sorulan Sorular
 
-</body>
-</html>
 
-  <!-- Satın Alma Penceresi (Modal) -->
-    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl max-w-md w-full p-7 relative shadow-2xl">
-            <button onclick="closeModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-white text-xl font-bold">✕</button>
-            
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Sipariş Özeti</span>
-            <h3 id="modalTitle" class="text-2xl font-extrabold mt-1 mb-2">Paket Adı</h3>
-            <p class="text-zinc-400 text-sm mb-6">Seçtiğiniz lisans paketi için ödeme ve teslimat kanalını seçin.</p>
+One-Time ve Lifetime arasındaki fark nedir?
+One-Time tek seferlik kullanım içindir; Lifetime ise ömür boyu erişim, tüm yeni güncellemeler ve öncelikli destek avantajı sunar.
+Satın alma sonrasında teslimat nasıl yapılıyor?
+Ödeme sonrasında lisans bilgileriniz ve kurulum adımları en kısa sürede tarafınıza iletilir.
+OPENFLIX SOFTWARE
+© 2026 Openflix Software. Tüm hakları saklıdır.
 
-            <div class="bg-zinc-950 border border-zinc-800/80 rounded-2xl p-4 mb-6 flex items-center justify-between">
-                <span class="text-sm text-zinc-300">Toplam Tutar</span>
-                <span id="modalPrice" class="text-2xl font-extrabold text-indigo-400">$0</span>
-            </div>
+✕
+Sipariş Özeti
+Paket Adı
+Seçtiğiniz lisans paketi için ödeme ve teslimat kanalını seçin.
+Toplam Tutar
+$0
+Discord Üzerinden Satın Al
 
-            <div class="space-y-3">
-                <!-- Kendi Discord / Telegram / Shopier linklerinizi buraya yazın -->
-                <a href="https://discord.gg" target="_blank" class="block w-full text-center py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
-                    Discord Üzerinden Satın Al
-                </a>
-                <a href="https://t.me" target="_blank" class="block w-full text-center py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold transition">
-                    Telegram ile İletişime Geç
-                </a>
-            </div>
-        </div>
-    </div>
 
-    <script>
-        const modal = document.getElementById('checkoutModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalPrice = document.getElementById('modalPrice');
+Telegram ile İletişime Geç
 
-        function openModal(planName, price) {
-            modalTitle.textContent = planName;
-            modalPrice.textContent = price;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
 
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
 
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) closeModal();
-        });
-    </script>
+const modal = document.getElementById('checkoutModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalPrice = document.getElementById('modalPrice');
+function openModal(planName, price) {
+modalTitle.textContent = planName;
+modalPrice.textContent = price;
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+}
+function closeModal() {
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+}
+modal.addEventListener('click', function(e) {
+if (e.target === modal) closeModal();
+});
