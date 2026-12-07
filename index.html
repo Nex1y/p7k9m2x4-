@@ -428,13 +428,12 @@ function closeModal() {
 window.onclick = function(e) {
     if (e.target === document.getElementById('buyModal')) closeModal();
 }
-    <canvas id="cyberCanvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.65;"></canvas>
+<canvas id="cyberWave" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 
 <script>
-const canvas = document.getElementById('cyberCanvas');
+const canvas = document.getElementById('cyberWave');
 const ctx = canvas.getContext('2d');
-let w, h, particles = [];
-const mouse = { x: null, y: null };
+let w, h, time = 0;
 
 function resize() {
     w = canvas.width = window.innerWidth;
@@ -443,65 +442,61 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-window.addEventListener('mousemove', e => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-});
-
-for (let i = 0; i < 65; i++) {
-    particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        size: Math.random() * 2 + 1,
-        color: Math.random() > 0.4 ? 'rgba(255, 70, 85, 0.8)' : 'rgba(168, 85, 247, 0.8)'
-    });
-}
-
-function animate() {
+function drawWave() {
     ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < particles.length; i++) {
-        let p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
+    time += 0.018;
 
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
+    const rows = 28;
+    const cols = 36;
+    const horizon = h * 0.42;
+
+    // Yatay dalgalanan neon lazer çizgileri
+    for (let r = 0; r < rows; r++) {
+        let progress = r / rows;
+        let yBase = horizon + Math.pow(progress, 2.1) * (h - horizon + 80);
+        let alpha = Math.sin(progress * Math.PI) * 0.45;
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
+        ctx.lineWidth = 1 + progress * 1.4;
+        ctx.strokeStyle = r % 2 === 0 
+            ? `rgba(255, 70, 85, ${alpha})` 
+            : `rgba(168, 85, 247, ${alpha * 0.85})`;
 
-        for (let j = i + 1; j < particles.length; j++) {
-            let p2 = particles[j];
-            let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (dist < 130) {
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(255, 70, 85, ${0.18 * (1 - dist / 130)})`;
-                ctx.lineWidth = 1;
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.stroke();
-            }
-        }
+        for (let c = 0; c <= cols; c++) {
+            let xRatio = c / cols;
+            let x = xRatio * w;
+            let wave = Math.sin(xRatio * 7 + time + r * 0.35) * (14 * progress)
+                     + Math.cos(xRatio * 4 - time * 0.8) * (10 * progress);
+            let y = yBase + wave;
 
-        if (mouse.x !== null) {
-            let mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-            if (mDist < 160) {
-                ctx.beginPath();
-                ctx.strokeStyle = `rgba(192, 132, 252, ${0.35 * (1 - mDist / 160)})`;
-                ctx.lineWidth = 1.2;
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(mouse.x, mouse.y);
-                ctx.stroke();
-            }
+            if (c === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
         }
+        ctx.stroke();
     }
-    requestAnimationFrame(animate);
+
+    // Perspektif dikey siber çizgiler
+    for (let c = 0; c <= cols; c++) {
+        let xRatio = c / cols;
+        let topX = w * 0.5 + (xRatio - 0.5) * (w * 0.35);
+        let botX = w * 0.5 + (xRatio - 0.5) * (w * 1.65);
+
+        let grad = ctx.createLinearGradient(topX, horizon, botX, h);
+        grad.addColorStop(0, 'rgba(255, 70, 85, 0)');
+        grad.addColorStop(0.5, 'rgba(255, 70, 85, 0.14)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0.25)');
+
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.moveTo(topX, horizon);
+        ctx.lineTo(botX, h);
+        ctx.stroke();
+    }
+
+    requestAnimationFrame(drawWave);
 }
-animate();
+drawWave();
 </script>
 </body>
 </html>
