@@ -9,6 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
+    nav, header, section, footer { position: relative; z-index: 2; }
     font-family:'Plus Jakarta Sans',sans-serif;
     background:#050508;
     color:#fff;
@@ -428,7 +429,7 @@ function closeModal() {
 window.onclick = function(e) {
     if (e.target === document.getElementById('buyModal')) closeModal();
 }
-<canvas id="cyberWave" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+<canvas id="cyberWave" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;"></canvas>
 
 <script>
 const canvas = document.getElementById('cyberWave');
