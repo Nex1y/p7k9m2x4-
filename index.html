@@ -3,91 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS PERM | Kalıcı HWID & Spoofer</title>
+<title>NEXUS PERM | Kalıcı HWID & Spoofer Çözümleri</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#040407;color:#fff;overflow-x:hidden}
+body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:#030306;
+    color:#fff;
+    overflow-x:hidden;
+    background-image:
+        radial-gradient(rgba(168,85,247,0.12) 1px, transparent 1px);
+    background-size:32px 32px;
+}
 a{text-decoration:none;color:inherit}
-.bg-glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.32) 0%,rgba(192,38,211,.12) 40%,transparent 70%);pointer-events:none;z-index:-1}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;background:rgba(4,4,7,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
-.nav-box{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900;letter-spacing:-.5px}
-.brand-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 0 25px rgba(124,58,237,.5)}
-.brand span{color:#a855f7}
-.menu{display:flex;gap:32px;font-size:14px;font-weight:500;color:#9ca3af}
+@keyframes floatGlow{
+    0%,100%{transform:translate(-50%,0) scale(1);opacity:.85}
+    50%{transform:translate(-50%,25px) scale(1.08);opacity:1}
+}
+.ambient-light{
+    position:fixed;top:-220px;left:50%;width:1100px;height:560px;
+    background:radial-gradient(ellipse at center,rgba(124,58,237,.36) 0%,rgba(219,39,119,.14) 45%,transparent 72%);
+    pointer-events:none;z-index:-1;animation:floatGlow 8s ease-in-out infinite;
+}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+    nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(3,3,6,.78);backdrop-filter:blur(22px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav-box{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.brand-icon{
+    width:40px;height:40px;border-radius:12px;
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    box-shadow:0 0 28px rgba(124,58,237,.55);
+}
+.brand span{color:#c084fc}
+.menu{display:flex;gap:36px;font-size:14px;font-weight:600;color:#9ca3af}
+.menu a{transition:.2s;position:relative}
 .menu a:hover{color:#fff}
-.dc-btn{background:linear-gradient(135deg,#7c3aed,#9333ea);padding:10px 22px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 0 20px rgba(124,58,237,.4);transition:.2s}
-.dc-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(124,58,237,.65)}
-    .hero{padding:90px 24px 70px;text-align:center;max-width:860px;margin:0 auto}
-.live-pill{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#34d399;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:28px}
-.pulse{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981}
-.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:24px}
+.dc-btn{
+    background:linear-gradient(135deg,#7c3aed,#9333ea);
+    padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;
+    box-shadow:0 0 24px rgba(124,58,237,.45);transition:.25s;
+}
+.dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(168,85,247,.65)}
+    .hero{padding:105px 24px 80px;text-align:center;max-width:940px;margin:0 auto}
+.live-pill{
+    display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:99px;
+    background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);
+    color:#34d399;font-size:12px;font-weight:800;letter-spacing:.8px;margin-bottom:30px;
+    box-shadow:0 0 25px rgba(16,185,129,.15);
+}
+@keyframes pulseDot{
+    0%,100%{transform:scale(1);opacity:1}
+    50%{transform:scale(1.4);opacity:.5}
+}
+.pulse{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981;animation:pulseDot 2s infinite}
+.hero h1{font-size:clamp(42px,6.5vw,70px);font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:26px}
 .grad{background:linear-gradient(90deg,#c084fc,#f472b6,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#9ca3af;font-size:18px;max-width:640px;margin:0 auto 40px;line-height:1.6}
-.cta-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-.btn-main{background:linear-gradient(135deg,#7c3aed,#db2777);padding:16px 36px;border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(124,58,237,.45);transition:.25s}
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(219,39,119,.55)}
-.btn-ghost{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:16px 36px;border-radius:12px;font-weight:700;font-size:15px;transition:.25s}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.stats-bar{margin-top:65px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:rgba(15,15,24,.7);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px}
-.stat-item h4{font-size:26px;font-weight:900;color:#fff}
-.stat-item span{font-size:12px;color:#9ca3af;font-weight:600;text-transform:uppercase}
-    .sec{padding:75px 0}
-.sec-head{text-align:center;margin-bottom:50px}
-.sec-head small{color:#a855f7;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.sec-head h2{font-size:36px;font-weight:900;margin:8px 0 12px;letter-spacing:-.8px}
-.sec-head p{color:#9ca3af;font-size:15px}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:40px}
-.game-card{background:rgba(15,15,24,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between}
-.game-card strong{font-size:14px;font-weight:700}
-.badge-ok{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.feat-card{background:rgba(15,15,24,.7);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:32px;transition:.3s}
-.feat-card:hover{border-color:rgba(168,85,247,.55);transform:translateY(-5px);box-shadow:0 15px 35px rgba(124,58,237,.2)}
-.feat-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(219,39,119,.2));border:1px solid rgba(168,85,247,.4);color:#c084fc;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;margin-bottom:20px}
-.feat-card h3{font-size:19px;font-weight:800;margin-bottom:10px}
-.feat-card p{font-size:14px;color:#9ca3af;line-height:1.6}
-    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:32px;max-width:900px;margin:0 auto}
-.p-card{background:rgba(15,15,24,.8);border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.3s}
-.p-card:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.5)}
-.p-popular{background:linear-gradient(180deg,rgba(124,58,237,.16) 0%,rgba(15,15,24,.92) 100%);border:1px solid rgba(168,85,247,.7);box-shadow:0 0 45px rgba(124,58,237,.22)}
-.ribbon{position:absolute;top:-14px;right:28px;background:linear-gradient(90deg,#7c3aed,#db2777);padding:6px 16px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.5px;box-shadow:0 4px 15px rgba(219,39,119,.4)}
-.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.p-tag{font-size:12px;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:1px}
-.p-pill{background:rgba(255,255,255,.07);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#e5e7eb}
-.p-card h3{font-size:24px;font-weight:900;margin-bottom:8px}
+.hero p{color:#9ca3af;font-size:18px;max-width:660px;margin:0 auto 44px;line-height:1.65}
+.cta-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.btn-main{
+    background:linear-gradient(135deg,#7c3aed,#db2777);padding:17px 40px;border-radius:14px;
+    font-weight:800;font-size:15px;box-shadow:0 12px 35px rgba(124,58,237,.5);transition:.25s;
+}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(219,39,119,.6)}
+.btn-ghost{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
+    padding:17px 40px;border-radius:14px;font-weight:700;font-size:15px;transition:.25s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+    .stats-bar{
+    margin-top:75px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    background:linear-gradient(180deg,rgba(20,20,32,.85),rgba(12,12,20,.9));
+    border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.stat-item{position:relative}
+.stat-item h4{font-size:30px;font-weight:800;color:#fff;margin-bottom:4px}
+.stat-item span{font-size:12px;color:#a78bfa;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.sec{padding:85px 0}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-head small{color:#c084fc;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.sec-head h2{font-size:40px;font-weight:800;margin:10px 0 14px;letter-spacing:-1px}
+.sec-head p{color:#9ca3af;font-size:16px;max-width:580px;margin:0 auto}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.game-card{
+    background:rgba(15,15,24,.8);border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;
+    transition:.25s;
+}
+.game-card:hover{border-color:rgba(16,185,129,.45);transform:translateY(-3px)}
+.game-card strong{font-size:14px;font-weight:800;letter-spacing:.3px}
+.badge-ok{
+    background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);
+    color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;
+}
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
+.feat-card{
+    background:linear-gradient(180deg,rgba(20,20,32,.75),rgba(12,12,20,.9));
+    border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px;transition:.3s;
+}
+.feat-card:hover{border-color:rgba(168,85,247,.6);transform:translateY(-6px);box-shadow:0 20px 45px rgba(124,58,237,.25)}
+.feat-icon{
+    width:50px;height:50px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(219,39,119,.25));
+    border:1px solid rgba(168,85,247,.45);color:#d8b4fe;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:22px;
+}
+.feat-card h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.feat-card p{font-size:15px;color:#9ca3af;line-height:1.65}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:36px;max-width:980px;margin:0 auto}
+.p-card{
+    background:linear-gradient(180deg,rgba(18,18,28,.85),rgba(10,10,16,.95));
+    border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:42px;
+    display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.3s;
+}
+.p-card:hover{transform:translateY(-7px);border-color:rgba(168,85,247,.55)}
+.p-popular{
+    background:linear-gradient(180deg,rgba(124,58,237,.22) 0%,rgba(12,12,20,.96) 100%);
+    border:1px solid rgba(192,132,252,.75);box-shadow:0 0 55px rgba(124,58,237,.28);
+}
+    .ribbon{
+    position:absolute;top:-15px;right:30px;
+    background:linear-gradient(90deg,#7c3aed,#db2777);padding:7px 18px;
+    border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.8px;
+    box-shadow:0 6px 20px rgba(219,39,119,.45);
+}
+.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.p-tag{font-size:12px;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:1.2px}
+.p-pill{background:rgba(255,255,255,.08);padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;color:#e5e7eb}
+.p-card h3{font-size:26px;font-weight:800;margin-bottom:8px}
 .p-sub{font-size:14px;color:#9ca3af}
-.p-price{margin:28px 0;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08)}
-.p-price b{font-size:44px;font-weight:900;letter-spacing:-1px}
-.p-price span{font-size:13px;color:#9ca3af}
-.p-list{list-style:none;display:flex;flex-direction:column;gap:15px;margin-bottom:34px;font-size:14px;color:#e5e7eb}
+.p-price{margin:30px 0;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.09)}
+.p-price b{font-size:48px;font-weight:800;letter-spacing:-1.5px}
+.p-price span{font-size:14px;color:#9ca3af}
+.p-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin-bottom:36px;font-size:15px;color:#e5e7eb}
 .p-list li{display:flex;align-items:center;gap:12px}
-.p-list i{font-style:normal;color:#c084fc;font-weight:900}
-    .buy-btn{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.25s}
-.buy-btn:hover{background:rgba(255,255,255,.14)}
-.buy-pop{border:none;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 10px 25px rgba(124,58,237,.4)}
-.buy-pop:hover{opacity:.92;transform:translateY(-2px)}
-.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-details{background:rgba(15,15,24,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 24px;cursor:pointer;transition:.2s}
-details:hover{border-color:rgba(168,85,247,.4)}
-summary{font-size:15px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary span{color:#a855f7;font-size:20px;font-weight:800}
-details p{margin-top:14px;font-size:14px;color:#9ca3af;line-height:1.6}
-footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px;font-size:13px;color:#6b7280}
+.p-list i{font-style:normal;color:#c084fc;font-weight:800}
+.buy-btn{
+    width:100%;padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:800;cursor:pointer;transition:.25s;
+}
+.buy-btn:hover{background:rgba(255,255,255,.16)}
+.buy-pop{border:none;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 12px 30px rgba(124,58,237,.45)}
+.buy-pop:hover{opacity:.93;transform:translateY(-2px)}
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:20px}
+.step-card{
+    background:rgba(15,15,24,.7);border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;padding:28px;position:relative;
+}
+.step-num{font-size:12px;font-weight:800;color:#c084fc;letter-spacing:1.2px;margin-bottom:8px;display:block}
+.step-card h4{font-size:18px;font-weight:800;margin-bottom:8px}
+.step-card p{font-size:14px;color:#9ca3af;line-height:1.6}
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+details{background:rgba(15,15,24,.8);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;cursor:pointer;transition:.2s}
+details:hover{border-color:rgba(168,85,247,.45)}
+summary{font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary span{color:#c084fc;font-size:22px;font-weight:800}
+details p{margin-top:14px;font-size:14px;color:#9ca3af;line-height:1.65}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280}
 .foot-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal-card{background:#0d0d15;border:1px solid rgba(168,85,247,.5);border-radius:26px;max-width:430px;width:100%;padding:34px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.8)}
-.close-x{position:absolute;top:20px;right:24px;background:none;border:none;color:#9ca3af;font-size:28px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-card{background:#0d0d16;border:1px solid rgba(168,85,247,.55);border-radius:28px;max-width:440px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
+.close-x{position:absolute;top:22px;right:26px;background:none;border:none;color:#9ca3af;font-size:28px;cursor:pointer}
 .close-x:hover{color:#fff}
-@media(max-width:768px){.menu{display:none}.stats-bar{grid-template-columns:1fr}}
+@media(max-width:768px){.menu{display:none}.stats-bar{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
     <body>
-<div class="bg-glow"></div>
+<div class="ambient-light"></div>
 
 <nav>
     <div class="wrap nav-box">
@@ -98,7 +188,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
         <div class="menu">
             <a href="#durum">Oyun Durumu</a>
             <a href="#ozellikler">Özellikler</a>
-            <a href="#fiyatlar">Fiyatlandırma</a>
+            <a href="#nasil">Nasıl Çalışır?</a>
+            <a href="#fiyatlar">Paketler</a>
             <a href="#sss">S.S.S</a>
         </div>
         <a href="https://discord.com" target="_blank" class="dc-btn">Discord Katıl</a>
@@ -115,11 +206,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
         <span class="grad">Kalıcı Olarak Kaldırın</span>
     </h1>
     <p>
-        Anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin. Bilgisayarı yeniden başlatsanız veya format atsanız dahi eski seriallerinize dönmez.
+        Anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin. Bilgisayarı yeniden başlatsanız veya format atsanız dahi eski seriallerinize geri dönmez.
     </p>
     <div class="cta-row">
         <a href="#fiyatlar" class="btn-main">Paketleri İncele</a>
-        <a href="#ozellikler" class="btn-ghost">Nasıl Çalışır?</a>
+        <a href="#nasil" class="btn-ghost">Nasıl Çalışır?</a>
     </div>
 
     <div class="stats-bar">
@@ -189,7 +280,32 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
     </div>
 </section>
 
-        <section id="fiyatlar" class="sec wrap">
+        <section id="nasil" class="sec wrap">
+    <div class="sec-head">
+        <small>SÜREÇ</small>
+        <h2>3 Adımda Nasıl Çalışır?</h2>
+        <p>Dakikalar içinde donanım yasaklarınızdan kurtulun ve oyuna geri dönün.</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card">
+            <span class="step-num">ADIM 01</span>
+            <h4>Paket Seçimi & Teslimat</h4>
+            <p>Size uygun One-Time veya Lifetime paketi seçip Discord üzerinden bilet açarak lisansınızı anında teslim alın.</p>
+        </div>
+        <div class="step-card">
+            <span class="step-num">ADIM 02</span>
+            <h4>Hazırlık & Kurulum</h4>
+            <p>Ekibimiz AnyDesk üzerinden bağlanarak gerekli temizlik ve seri numarası yenileme işlemlerini eksiksiz uygular.</p>
+        </div>
+        <div class="step-card">
+            <span class="step-num">ADIM 03</span>
+            <h4>Kalıcı Olarak Oyuna Dön</h4>
+            <p>Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp sorunsuz giriş yapın.</p>
+        </div>
+    </div>
+</section>
+
+<section id="fiyatlar" class="sec wrap">
     <div class="sec-head">
         <small>FİYATLANDIRMA</small>
         <h2>Perm Spoofer Paketleri</h2>
@@ -218,12 +334,12 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
             <button class="buy-btn" onclick="openModal('One-Time Perm Spoofer', '450₺')">One-Time Satın Al</button>
         </div>
 
-        <div class="p-card p-popular">
+                <div class="p-card p-popular">
             <div class="ribbon">EN ÇOK TERCİH EDİLEN</div>
             <div>
                 <div class="p-top">
                     <span class="p-tag" style="color:#c084fc;">Sınırsız Erişim</span>
-                    <span class="p-pill" style="background:rgba(168,85,247,.2);color:#e9d5ff;">Ömür Boyu</span>
+                    <span class="p-pill" style="background:rgba(168,85,247,.22);color:#f3e8ff;">Ömür Boyu</span>
                 </div>
                 <h3>Lifetime Perm Spoofer</h3>
                 <p class="p-sub">İstediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
@@ -243,7 +359,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
     </div>
 </section>
 
-        <section id="sss" class="sec wrap">
+<section id="sss" class="sec wrap">
     <div class="sec-head">
         <small>MERAK EDİLENLER</small>
         <h2>Sıkça Sorulan Sorular</h2>
@@ -266,9 +382,10 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
 
 <footer>
     <div class="wrap foot-box">
-        <div><strong style="color:#fff;">NEXUS<span style="color:#a855f7;">PERM</span></strong> • Tüm hakları saklıdır © 2026</div>
-        <div style="display:flex;gap:24px;">
+        <div><strong style="color:#fff;">NEXUS<span style="color:#c084fc;">PERM</span></strong> • Tüm hakları saklıdır © 2026</div>
+        <div style="display:flex;gap:26px;">
             <a href="#durum">Durum</a>
+            <a href="#nasil">Nasıl Çalışır?</a>
             <a href="#fiyatlar">Paketler</a>
             <a href="#sss">S.S.S</a>
             <a href="https://discord.com" target="_blank">Discord Destek</a>
@@ -279,13 +396,13 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;margin-top:50px
 <div id="buyModal" class="modal">
     <div class="modal-card">
         <button class="close-x" onclick="closeModal()">&times;</button>
-        <div style="font-size:12px;font-weight:800;color:#c084fc;text-transform:uppercase;letter-spacing:1px;">Sipariş Özeti</div>
-        <h3 id="modalProduct" style="font-size:24px;font-weight:900;margin:8px 0 22px;">Ürün Adı</h3>
+        <div style="font-size:12px;font-weight:800;color:#c084fc;text-transform:uppercase;letter-spacing:1.2px;">Sipariş Özeti</div>
+        <h3 id="modalProduct" style="font-size:24px;font-weight:800;margin:8px 0 22px;">Ürün Adı</h3>
         <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
             <span style="font-size:14px;color:#9ca3af;">Ödenecek Tutar:</span>
-            <span id="modalPrice" style="font-size:26px;font-weight:900;color:#c084fc;">0₺</span>
+            <span id="modalPrice" style="font-size:26px;font-weight:800;color:#c084fc;">0₺</span>
         </div>
-        <p style="font-size:13px;color:#9ca3af;line-height:1.6;margin-bottom:24px;">
+        <p style="font-size:13px;color:#9ca3af;line-height:1.65;margin-bottom:24px;">
             Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak ve anında kurulum desteği almak için Discord sunucumuzdan bilet (ticket) oluşturun.
         </p>
         <a href="https://discord.com" target="_blank" class="btn-main" style="display:block;text-align:center;width:100%;">
