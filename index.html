@@ -3,209 +3,297 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Openflix Software | Yeni Nesil Çözümler</title>
+    <title>NEXUS PERM | Kalıcı HWID & Spoofer Çözümleri</title>
     <script src="https://tailwindcss.com"></script>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #09090b;
-            color: #fafafa;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050508;
+            color: #ffffff;
+            overflow-x: hidden;
         }
-        .glow-effect {
-            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.5);
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
-        .gradient-text {
-            background: linear-gradient(to right, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .glow-top {
+            background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(139, 92, 246, 0.28), transparent 70%);
+        }
+        .glass-card {
+            background: rgba(15, 15, 23, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.55);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -10px rgba(139, 92, 246, 0.25);
+        }
+        .popular-card {
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.12) 0%, rgba(15, 15, 23, 0.85) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.65);
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.18);
+        }
+        .popular-card:hover {
+            box-shadow: 0 20px 45px -10px rgba(139, 92, 246, 0.4);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-grid glow-top min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
 
-    <!-- Üst Menü (Navbar) -->
-    <nav class="fixed w-full z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="text-2xl font-extrabold tracking-tight">
-                OPENFLIX <span class="text-indigo-500">SOFTWARE</span>
+    <nav class="border-b border-white/5 bg-[#050508]/80 backdrop-blur-xl sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-600 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-violet-600/30 group-hover:scale-105 transition">
+                    N
+                </div>
+                <span class="font-extrabold text-xl tracking-tight">NEXUS<span class="text-violet-400">PERM</span></span>
             </a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-zinc-400">
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="#durum" class="hover:text-white transition">Durum</a>
                 <a href="#ozellikler" class="hover:text-white transition">Özellikler</a>
-                <a href="#paketler" class="hover:text-white transition">Lisans Paketleri</a>
-                <a href="#sss" class="hover:text-white transition">S.S.S.</a>
+                <a href="#fiyatlar" class="hover:text-white transition">Paketler</a>
+                <a href="#sss" class="hover:text-white transition">S.S.S</a>
             </div>
-            <a href="#paketler" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition">
-                Hemen Başla
+
+            <a href="https://discord.com" target="_blank" class="bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-lg shadow-violet-600/25 flex items-center gap-2">
+                <span>Discord</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
             </a>
         </div>
     </nav>
 
-    <!-- Giriş Bölümü (Hero Section) -->
-    <header class="pt-36 pb-20 px-6 text-center max-w-4xl mx-auto">
-        <div class="inline-block px-4 py-1.5 mb-6 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-indigo-400 tracking-wide uppercase">
-            v2.4 Sürümü Yayında • %100 Güvenli Altyapı
+    <header class="max-w-5xl mx-auto px-4 pt-20 pb-14 text-center">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold tracking-wide mb-7">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            UNDETECTED • SON GÜNCELLEME: AKTİF
         </div>
-        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-            Sisteminizi <span class="gradient-text">Sınırların Ötesine</span> Taşıyın
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-[1.12]">
+            Donanım Yasaklarını <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400">
+                Kalıcı Olarak Sıfırlayın
+            </span>
         </h1>
-        <p class="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Openflix Software ile üst düzey performans, gelişmiş koruma ve kesintisiz destek deneyimini tek bir platformda keşfedin.
+
+        <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+            Anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak değiştirin. Format atsanız bile eski seriallerinize geri dönmez.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="#paketler" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-xl font-semibold transition glow-effect">
-                Paketleri İncele
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#fiyatlar" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold px-8 py-4 rounded-xl transition shadow-xl shadow-violet-600/30">
+                Hemen Satın Al
             </a>
-            <a href="#ozellikler" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-8 py-4 rounded-xl font-semibold transition">
-                Teknik Detaylar
+            <a href="#ozellikler" class="glass-card text-white font-semibold px-8 py-4 rounded-xl">
+                Özellikleri İncele
             </a>
+        </div>
+
+        <div id="durum" class="mt-16 glass-card rounded-2xl p-4 max-w-3xl mx-auto flex flex-wrap items-center justify-around gap-4 text-xs font-semibold">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-gray-300">VANGUARD (VALORANT)</span>
+                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-gray-300">EASY ANTI-CHEAT</span>
+                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-gray-300">BATTLEYE</span>
+                <span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">AKTİF</span>
+            </div>
         </div>
     </header>
 
-    <!-- Özellikler Bölümü -->
-    <section id="ozellikler" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Neden Openflix Software?</h2>
-            <p class="text-zinc-400 max-w-xl mx-auto">Karmaşık ayarlarla vakit kaybetmeden, tek tıkla kararlı ve hızlı sonuç almanız için tasarlandı.</p>
+     <section id="ozellikler" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold mb-3">Neden Bizi Seçmelisiniz?</h2>
+            <p class="text-gray-400 text-sm">Sisteminize zarar vermeden çalışan güvenli ve kalıcı altyapı.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-zinc-900/60 border border-zinc-800/80 p-7 rounded-2xl hover:border-indigo-500/40 transition">
-                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold mb-5">01</div>
-                <h3 class="text-xl font-bold mb-2">Hızlı Kurulum</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Saniyeler içinde hazır hale gelen sade arayüz sayesinde teknik karmaşa olmadan doğrudan kullanmaya başlayın.</p>
+            <div class="glass-card p-7 rounded-2xl">
+                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
+                    01
+                </div>
+                <h3 class="text-lg font-bold mb-2">Tüm Anakartlarla Uyumlu</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil her sistemde sorunsuz çalışır.</p>
             </div>
 
-            <div class="bg-zinc-900/60 border border-zinc-800/80 p-7 rounded-2xl hover:border-indigo-500/40 transition">
-                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold mb-5">02</div>
-                <h3 class="text-xl font-bold mb-2">Kararlı Altyapı</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Sistem kaynaklarını yormayan optimize edilmiş yapı ile yüksek kararlılık ve akıcı performans sunar.</p>
+            <div class="glass-card p-7 rounded-2xl">
+                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
+                    02
+                </div>
+                <h3 class="text-lg font-bold mb-2">TPM 2.0 & HVCI Bypass</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">VAN 152, VAL 5 ve TPM/Secure Boot hatalarını ekstra hiçbir programa gerek kalmadan otomatik çözer.</p>
             </div>
 
-            <div class="bg-zinc-900/60 border border-zinc-800/80 p-7 rounded-2xl hover:border-indigo-500/40 transition">
-                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold mb-5">03</div>
-                <h3 class="text-xl font-bold mb-2">Güncel &amp; Destekli</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Düzenli güncellemeler ve hızlı destek hattı ile yazılımınızı her zaman güncel tutun.</p>
+            <div class="glass-card p-7 rounded-2xl">
+                <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center font-bold mb-5">
+                    03
+                </div>
+                <h3 class="text-lg font-bold mb-2">Birebir Kurulum Desteği</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.</p>
             </div>
         </div>
     </section>
 
-    <!-- 2 Ürünlü Fiyatlandırma Bölümü -->
-    <section id="paketler" class="py-24 px-6 max-w-5xl mx-auto">
-        <div class="text-center mb-16">
-            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Lisans Seçenekleri</span>
-            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-2 mb-4">İhtiyacınıza Uygun Paketi Seçin</h2>
-            <p class="text-zinc-400 max-w-xl mx-auto">Tek seferlik kullanım veya ömür boyu erişim avantajıyla Openflix Software lisansınızı hemen edinin.</p>
+    <section id="fiyatlar" class="max-w-4xl mx-auto px-4 py-16">
+        <div class="text-center mb-14">
+            <span class="text-violet-400 text-xs font-bold uppercase tracking-widest">Fiyatlandırma</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">Perm Spoofer Paketleri</h2>
+            <p class="text-gray-400 text-sm">Size en uygun paketi seçin ve oyuna dakikalar içinde geri dönün.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8 items-stretch">
-            <!-- Ürün 1: One-Time -->
-            <div class="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-8 flex flex-col justify-between">
+            <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-sm font-semibold text-zinc-300 bg-zinc-800 px-3 py-1 rounded-full">1. Ürün</span>
-                        <span class="text-xs text-zinc-400">Tek Kullanımlık</span>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Tek Seferlik</span>
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-white/5 text-gray-300 border border-white/10">1 Kullanım</span>
                     </div>
-                    <h3 class="text-2xl font-extrabold mb-2">One-Time Lisans</h3>
-                    <p class="text-zinc-400 text-sm mb-6">Tek seferlik işlem ve hızlı başlangıç arayan kullanıcılar için ideal paket.</p>
-
-                    <div class="flex items-baseline gap-2 mb-8">
-                        <span class="text-4xl font-extrabold text-white">$29</span>
-                        <span class="text-zinc-400 text-sm">/ tek seferlik</span>
+                    <h3 class="text-2xl font-extrabold mb-2">One-Time Perm Spoofer</h3>
+                    <p class="text-xs text-gray-400">Tek seferlik ban kaldırma işlemi için idealdir.</p>
+                    
+                    <div class="flex items-baseline gap-1.5 my-7 pb-7 border-b border-white/10">
+                        <span class="text-4xl font-extrabold text-white">450₺</span>
+                        <span class="text-xs text-gray-400">/ tek seferlik ödeme</span>
                     </div>
 
-                    <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Tek seferlik tam erişim hakkı</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Anında teslimat ve kurulum rehberi</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Temel teknik destek</span>
-                        </li>
+                    <ul class="space-y-3.5 text-sm text-gray-300 mb-8">
+                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> Kalıcı (Permanent) Serial Değişimi</li>
+                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> Derin Sistem Temizleyici (Cleaner)</li>
+                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> TPM & Secure Boot Bypass Dahil</li>
+                        <li class="flex items-center gap-3"><span class="text-violet-400 font-bold">✓</span> AnyDesk Ücretsiz Kurulum Desteği</li>
                     </ul>
                 </div>
-
-                <button onclick="openModal('One-Time Lisans', '$29')" class="w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold transition cursor-pointer">
+                <button onclick="openModal('One-Time Perm Spoofer', '450₺')" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 font-bold text-sm transition cursor-pointer">
                     One-Time Satın Al
                 </button>
             </div>
 
-            <!-- Ürün 2: Lifetime -->
-            <div class="bg-gradient-to-b from-indigo-950/50 to-zinc-900/90 border-2 border-indigo-500/70 rounded-3xl p-8 flex flex-col justify-between glow-effect relative">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-sm font-semibold text-indigo-300 bg-indigo-500/20 border border-indigo-500/30 px-3 py-1 rounded-full">2. Ürün • En Popüler</span>
-                        <span class="text-xs text-indigo-300 font-medium">Sınırsız Süre</span>
-                    </div>
-                    <h3 class="text-2xl font-extrabold mb-2">Lifetime Lisans</h3>
-                    <p class="text-zinc-300 text-sm mb-6">Ömür boyu kullanım, tüm güncellemeler ve öncelikli destek isteyenler için.</p>
-
-                    <div class="flex items-baseline gap-2 mb-8">
-                        <span class="text-4xl font-extrabold text-white">$79</span>
-                        <span class="text-indigo-300 text-sm">/ ömür boyu</span>
-                    </div>
-
-                    <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Ömür boyu kesintisiz lisans erişimi</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Gelecek tüm sürüm ve güncellemeler dahil</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <span class="text-indigo-400 font-bold">✓</span>
-                            <span>Öncelikli birebir destek hattı</span>
-                        </li>
-                    </ul>
+            <div class="glass-card popular-card p-8 rounded-3xl flex flex-col justify-between relative">
+                <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-lg">
+                    EN ÇOK TERCİH EDİLEN
                 </div>
 
-Kodu dikkatli kullanın.
-Lifetime Satın Al
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold text-violet-400 uppercase tracking-wider">Sınırsız Erişim</span>
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">Ömür Boyu</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-2">Lifetime Perm Spoofer</h3>
+                    <p class="text-xs text-gray-400">İstediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
 
+                    <div class="flex items-baseline gap-1.5 my-7 pb-7 border-b border-white/10">
+                        <span class="text-4xl font-extrabold text-white">1.100₺</span>
+                        <span class="text-xs text-gray-400">/ tek seferlik ödeme</span>
+                    </div>
 
-Sıkça Sorulan Sorular
+                    <ul class="space-y-3.5 text-sm text-gray-200 mb-8">
+                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> <strong>Sınırsız</strong> Spoof & Cleaner Hakkı</li>
+                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> Tüm Gelecek Güncellemelere Erişim</li>
+                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> TPM & Secure Boot Bypass Dahil</li>
+                        <li class="flex items-center gap-3"><span class="text-fuchsia-400 font-bold">✓</span> 7/24 VIP Öncelikli Destek Hattı</li>
+                    </ul>
+                </div>
+                <button onclick="openModal('Lifetime Perm Spoofer', '1.100₺')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-bold text-sm transition shadow-lg shadow-violet-600/30 cursor-pointer">
+                    Lifetime Satın Al
+                </button>
+            </div>
+        </div>
+    </section>
 
+       <section id="sss" class="max-w-3xl mx-auto px-4 py-16">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8">Sıkça Sorulan Sorular</h2>
+        <div class="space-y-3.5">
+            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
+                <summary class="font-bold text-sm flex justify-between items-center list-none">
+                    <span>Format ve BIOS güncellemesi gerekiyor mu?</span>
+                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Kalıcı (Permanent) işlemin kusursuz sonuç vermesi için temiz bir Windows kurulumu ve BIOS sürüm değişikliği gerekir. Tüm adımlarda ekibimiz size yardımcı olur.</p>
+            </details>
 
-One-Time ve Lifetime arasındaki fark nedir?
-One-Time tek seferlik kullanım içindir; Lifetime ise ömür boyu erişim, tüm yeni güncellemeler ve öncelikli destek avantajı sunar.
-Satın alma sonrasında teslimat nasıl yapılıyor?
-Ödeme sonrasında lisans bilgileriniz ve kurulum adımları en kısa sürede tarafınıza iletilir.
-OPENFLIX SOFTWARE
-© 2026 Openflix Software. Tüm hakları saklıdır.
+            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
+                <summary class="font-bold text-sm flex justify-between items-center list-none">
+                    <span>Bilgisayarı yeniden başlatınca serialler eski haline döner mi?</span>
+                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Hayır. Ürünümüz kalıcı (Perm) olarak çalışır; bilgisayarı kapatsanız veya format atsanız dahi yeni serialleriniz sabit kalır.</p>
+            </details>
 
-✕
-Sipariş Özeti
-Paket Adı
-Seçtiğiniz lisans paketi için ödeme ve teslimat kanalını seçin.
-Toplam Tutar
-$0
-Discord Üzerinden Satın Al
+            <details class="glass-card p-5 rounded-2xl cursor-pointer group">
+                <summary class="font-bold text-sm flex justify-between items-center list-none">
+                    <span>Ödeme sonrası teslimat ne kadar sürer?</span>
+                    <span class="text-violet-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.</p>
+            </details>
+        </div>
+    </section>
 
+    <footer class="border-t border-white/5 bg-[#040406] py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-gray-300">NEXUS<span class="text-violet-400">PERM</span></span>
+                <span>• Tüm hakları saklıdır © 2026</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#fiyatlar" class="hover:text-gray-300 transition">Paketler</a>
+                <a href="#sss" class="hover:text-gray-300 transition">S.S.S</a>
+                <a href="https://discord.com" target="_blank" class="hover:text-gray-300 transition">Discord Destek</a>
+            </div>
+        </div>
+    </footer>
 
-Telegram ile İletişime Geç
+    <div id="buyModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
+        <div class="glass-card max-w-md w-full p-7 rounded-3xl border border-violet-500/40 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+            
+            <span class="text-xs font-bold text-violet-400 uppercase tracking-wider">Sipariş Özeti</span>
+            <h3 class="text-xl font-extrabold mt-1 mb-5" id="modalProduct">Ürün Adı</h3>
+            
+            <div class="bg-white/5 border border-white/10 p-4 rounded-2xl mb-5 flex justify-between items-center">
+                <span class="text-sm text-gray-400">Ödenecek Tutar:</span>
+                <span class="text-2xl font-extrabold text-violet-400" id="modalPrice">0₺</span>
+            </div>
 
+            <p class="text-xs text-gray-400 leading-relaxed mb-6">
+                Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak ve anında kurulum desteği almak için Discord sunucumuzdan bilet (ticket) oluşturun.
+            </p>
 
+            <a href="https://discord.com" target="_blank" class="block text-center w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 font-bold text-sm transition shadow-lg shadow-violet-600/30">
+                Discord Sunucusuna Git
+            </a>
+        </div>
+    </div>
 
-const modal = document.getElementById('checkoutModal');
-const modalTitle = document.getElementById('modalTitle');
-const modalPrice = document.getElementById('modalPrice');
-function openModal(planName, price) {
-modalTitle.textContent = planName;
-modalPrice.textContent = price;
-modal.classList.remove('hidden');
-modal.classList.add('flex');
-}
-function closeModal() {
-modal.classList.add('hidden');
-modal.classList.remove('flex');
-}
-modal.addEventListener('click', function(e) {
-if (e.target === modal) closeModal();
-});
+    <script>
+        function openModal(product, price) {
+            document.getElementById('modalProduct').innerText = product;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('buyModal').classList.remove('hidden');
+            document.getElementById('buyModal').classList.add('flex');
+        }
+        function closeModal() {
+            document.getElementById('buyModal').classList.add('hidden');
+            document.getElementById('buyModal').classList.remove('flex');
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('buyModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
