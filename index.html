@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPENFLIX | Valorant Kalıcı Perm Spoofer</title>
-    <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_a6b4y2a6b4y2a6b4.jpg">
+<title>OPENFLIX | Valorant Permanent Perm Spoofer</title>
+<link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_a6b4y2a6b4y2a6b4.jpg">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#040407}
+html{scroll-behavior:smooth;background:#030306}
 body{
     font-family:'Plus Jakarta Sans',sans-serif;
     background:transparent;
@@ -16,39 +16,47 @@ body{
     overflow-x:hidden;
     position:relative;
 }
-#cyberWave{
+#cyberCanvas{
     position:fixed;inset:0;width:100vw;height:100vh;
     z-index:0;pointer-events:none;display:block;
 }
 nav,header,section,footer{position:relative;z-index:2}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-    .top-glow{
+.top-glow{
     position:fixed;top:-220px;left:50%;transform:translateX(-50%);
-    width:1100px;height:520px;z-index:1;pointer-events:none;
-    background:radial-gradient(ellipse at center,rgba(255,70,85,.28) 0%,rgba(147,51,234,.16) 45%,transparent 72%);
+    width:1150px;height:540px;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(255,70,85,.32) 0%,rgba(147,51,234,.18) 45%,transparent 72%);
 }
 nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(4,4,7,.78);backdrop-filter:blur(20px);
+    background:rgba(3,3,6,.82);backdrop-filter:blur(22px);
     border-bottom:1px solid rgba(255,255,255,.08);
 }
-.nav-box{height:76px;display:flex;align-items:center;justify-content:space-between}
+.nav-box{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.5px}
-.brand-icon{
-    width:40px;height:40px;border-radius:12px;
-    background:linear-gradient(135deg,#ff4655,#9333ea);
-    display:flex;align-items:center;justify-content:center;font-weight:800;
-    box-shadow:0 0 28px rgba(255,70,85,.5);
+.brand img{
+    width:42px;height:42px;border-radius:11px;object-fit:cover;
+    border:1px solid rgba(255,70,85,.55);box-shadow:0 0 22px rgba(255,70,85,.45);
 }
 .brand span{color:#ff4655}
-.menu{display:flex;gap:36px;font-size:14px;font-weight:600;color:#9ca3af}
+.menu{display:flex;gap:30px;font-size:14px;font-weight:600;color:#9ca3af}
 .menu a{transition:.2s}
 .menu a:hover{color:#fff}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-switch{
+    display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;padding:3px;
+}
+.lang-btn{
+    background:transparent;border:none;color:#9ca3af;font-size:12px;font-weight:800;
+    padding:6px 11px;border-radius:8px;cursor:pointer;transition:.2s;
+}
+.lang-btn.active{background:#ff4655;color:#fff;box-shadow:0 2px 10px rgba(255,70,85,.4)}
 .dc-btn{
     background:linear-gradient(135deg,#ff4655,#d92638);
-    padding:11px 24px;border-radius:12px;font-size:14px;font-weight:700;
-    box-shadow:0 0 24px rgba(255,70,85,.45);transition:.25s;
+    padding:10px 20px;border-radius:11px;font-size:14px;font-weight:700;
+    box-shadow:0 0 24px rgba(255,70,85,.45);transition:.25s;white-space:nowrap;
 }
 .dc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(255,70,85,.7)}
     .hero{padding:105px 24px 75px;text-align:center;max-width:940px;margin:0 auto}
@@ -84,7 +92,7 @@ nav{
     border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px;
     box-shadow:0 20px 50px rgba(0,0,0,.6);
 }
-.stat-item h4{font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+.stat-item h4{font-size:26px;font-weight:800;color:#fff;margin-bottom:4px}
 .stat-item span{font-size:12px;color:#ff4655;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
 .sec{padding:85px 0}
 .sec-head{text-align:center;margin-bottom:56px}
@@ -95,12 +103,12 @@ nav{
 .req-card{
     background:rgba(12,12,20,.78);backdrop-filter:blur(14px);
     border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;
-    display:flex;align-items:center;justify-content:space-between;transition:.25s;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.25s;
 }
 .req-card:hover{border-color:rgba(255,70,85,.5);transform:translateY(-3px)}
-.req-card strong{font-size:14px;font-weight:800;letter-spacing:.3px}
-.badge-val{background:rgba(255,70,85,.14);border:1px solid rgba(255,70,85,.4);color:#fb7185;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px}
-.badge-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px}
+.req-card strong{font-size:13px;font-weight:800;letter-spacing:.3px}
+.badge-val{background:rgba(255,70,85,.14);border:1px solid rgba(255,70,85,.4);color:#fb7185;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;white-space:nowrap}
+.badge-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;white-space:nowrap}
     .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
 .feat-card{
     background:rgba(12,12,20,.78);backdrop-filter:blur(14px);
@@ -164,258 +172,349 @@ details:hover{border-color:rgba(255,70,85,.45)}
 summary{font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 summary span{color:#ff4655;font-size:22px;font-weight:800}
 details p{margin-top:14px;font-size:14px;color:#9ca3af;line-height:1.65}
-footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280;background:rgba(4,4,7,.85)}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:38px 0;margin-top:60px;font-size:14px;color:#6b7280;background:rgba(3,3,6,.88)}
 .foot-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a:hover{color:#fff}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.modal-card{background:#0d0d14;border:1px solid rgba(255,70,85,.55);border-radius:28px;max-width:440px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
+.modal-card{background:#0d0d14;border:1px solid rgba(255,70,85,.55);border-radius:28px;max-width:450px;width:100%;padding:36px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,.85)}
 .close-x{position:absolute;top:22px;right:26px;background:none;border:none;color:#9ca3af;font-size:28px;cursor:pointer}
 .close-x:hover{color:#fff}
-@media(max-width:768px){.menu{display:none}.stats-bar{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.menu{display:none}.stats-bar{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
-<canvas id="cyberWave"></canvas>
+
+    <body>
+<canvas id="cyberCanvas"></canvas>
 <div class="top-glow"></div>
 
 <nav>
     <div class="wrap nav-box">
         <a href="#" class="brand">
-            <img src="Gemini_Generated_Image_a6b4y2a6b4y2a6b4.jpg" alt="OPENFLIX" style="width:42px;height:42px;border-radius:11px;object-fit:cover;border:1px solid rgba(255,70,85,0.5);box-shadow:0 0 20px rgba(255,70,85,0.45);">
+            <img src="Gemini_Generated_Image_a6b4y2a6b4y2a6b4.jpg" alt="OPENFLIX">
             <div>OPEN<span>FLIX</span></div>
         </a>
         <div class="menu">
-            <a href="#uyumluluk">Sistem & Durum</a>
-            <a href="#ozellikler">Özellikler</a>
-            <a href="#nasil">Nasıl Çalışır?</a>
-            <a href="#fiyatlar">Paketler</a>
-            <a href="#sss">S.S.S</a>
+            <a href="#uyumluluk" data-i18n="nav_status">Sistem & Durum</a>
+            <a href="#ozellikler" data-i18n="nav_features">Özellikler</a>
+            <a href="#nasil" data-i18n="nav_how">Nasıl Çalışır?</a>
+            <a href="#fiyatlar" data-i18n="nav_pricing">Paketler</a>
+            <a href="#sss" data-i18n="nav_faq">S.S.S</a>
         </div>
-        <a href="https://discord.gg/rEs6wZqEAM" target="_blank" class="dc-btn">Discord Katıl</a>
+        <div class="nav-actions">
+            <div class="lang-switch">
+                <button class="lang-btn active" id="btnTR" onclick="setLang('tr')">TR</button>
+                <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+            </div>
+            <a href="https://discord.gg" target="_blank" class="dc-btn" data-i18n="nav_dc">Discord Katıl</a>
+        </div>
     </div>
 </nav>
 
 <header class="hero">
     <div class="live-pill">
         <span class="pulse"></span>
-        VALORANT VANGUARD • UNDETECTED
+        <span data-i18n="hero_pill">VALORANT VANGUARD • UNDETECTED</span>
     </div>
     <h1>
-        Valorant HWID Banlarını <br>
-        <span class="grad">Kalıcı Olarak Kaldırın</span>
+        <span data-i18n="hero_title_1">Valorant HWID Banlarını</span> <br>
+        <span class="grad" data-i18n="hero_title_2">Kalıcı Olarak Kaldırın</span>
     </h1>
-    <p>
+    <p data-i18n="hero_desc">
         Windows 10 sistemler için özel geliştirilen OPENFLIX Perm Spoofer ile anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin.
     </p>
     <div class="cta-row">
-        <a href="#fiyatlar" class="btn-main">Paketleri İncele</a>
-        <a href="#nasil" class="btn-ghost">Nasıl Çalışır?</a>
+        <a href="#fiyatlar" class="btn-main" data-i18n="hero_btn1">Paketleri İncele</a>
+        <a href="#nasil" class="btn-ghost" data-i18n="hero_btn2">Nasıl Çalışır?</a>
     </div>
 
     <div class="stats-bar">
         <div class="stat-item">
-            <h4>SADECE VALORANT</h4>
-            <span>Vanguard Tam Spoofer</span>
+            <h4 data-i18n="stat1_t">SADECE VALORANT</h4>
+            <span data-i18n="stat1_s">Vanguard Tam Bypass</span>
         </div>
         <div class="stat-item">
-            <h4>WINDOWS 10</h4>
-            <span>1809 - 22H2 Tam Uyum</span>
+            <h4 data-i18n="stat2_t">WINDOWS 10</h4>
+            <span data-i18n="stat2_s">1809 - 22H2 Tam Uyum</span>
         </div>
         <div class="stat-item">
-            <h4>%100 KALICI</h4>
-            <span>Format Atılmadığı Sürece Korunur</span>
+            <h4 data-i18n="stat3_t">%100 KALICI</h4>
+            <span data-i18n="stat3_s">Format Sonrası Korunur</span>
         </div>
     </div>
 </header>
-<section id="uyumluluk" class="sec wrap">
+
+        <section id="uyumluluk" class="sec wrap">
     <div class="sec-head">
-        <small>SİSTEM & DURUM</small>
-        <h2>Uyumluluk ve Anlık Durum</h2>
-        <p>OPENFLIX Perm Spoofer yalnızca Valorant ve Windows 10 sistemler için optimize edilmiştir.</p>
+        <small data-i18n="req_small">SİSTEM & DURUM</small>
+        <h2 data-i18n="req_h2">Uyumluluk ve Anlık Durum</h2>
+        <p data-i18n="req_p">OPENFLIX Perm Spoofer yalnızca Valorant ve Windows 10 sistemler için optimize edilmiştir.</p>
     </div>
     <div class="req-grid">
         <div class="req-card">
-            <strong>OYUN: VALORANT (VANGUARD)</strong>
+            <strong data-i18n="req1_t">OYUN: VALORANT (VANGUARD)</strong>
             <span class="badge-ok">UNDETECTED</span>
         </div>
         <div class="req-card">
-            <strong>İŞLETİM SİSTEMİ: WINDOWS 10</strong>
-            <span class="badge-val">SADECE WIN 10</span>
+            <strong data-i18n="req2_t">İŞLETİM SİSTEMİ: WINDOWS 10</strong>
+            <span class="badge-val" data-i18n="req2_b">SADECE WIN 10</span>
         </div>
         <div class="req-card">
-            <strong>HATA ÇÖZÜMÜ: VAN 152 / VAL 5</strong>
-            <span class="badge-ok">AKTİF</span>
+            <strong data-i18n="req3_t">HATA ÇÖZÜMÜ: VAN 152 / VAL 5</strong>
+            <span class="badge-ok" data-i18n="req3_b">AKTİF</span>
         </div>
         <div class="req-card">
-            <strong>TPM 2.0 & SECURE BOOT</strong>
-            <span class="badge-ok">SPOOFER AKTİF</span>
+            <strong data-i18n="req4_t">TPM 2.0 & SECURE BOOT</strong>
+            <span class="badge-ok" data-i18n="req4_b">BYPASS AKTİF</span>
         </div>
     </div>
 </section>
 
 <section id="ozellikler" class="sec wrap">
     <div class="sec-head">
-        <small>ÖZELLİKLER</small>
-        <h2>Neden OPENFLIX Tercih Etmelisiniz?</h2>
-        <p>Sadece Valorant motoruna odaklanan yüksek güvenlikli ve kalıcı altyapı.</p>
+        <small data-i18n="feat_small">ÖZELLİKLER</small>
+        <h2 data-i18n="feat_h2">Neden OPENFLIX Tercih Etmelisiniz?</h2>
+        <p data-i18n="feat_p">Sadece Valorant motoruna odaklanan yüksek güvenlikli ve kalıcı altyapı.</p>
     </div>
     <div class="feat-grid">
         <div class="feat-card">
             <div class="feat-icon">01</div>
-            <h3>Tüm Anakartlarla Uyumlu</h3>
-            <p>ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil Windows 10 kurulu her sistemde sorunsuz çalışır.</p>
+            <h3 data-i18n="f1_h3">Tüm Anakartlarla Uyumlu</h3>
+            <p data-i18n="f1_p">ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil Windows 10 kurulu her sistemde sorunsuz çalışır.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">02</div>
-            <h3>Vanguard & TPM Spoofer</h3>
-            <p>VAN 152, VAL 5 ve TPM/HVCI uyarılarını ekstra hiçbir programa gerek kalmadan doğrudan çekirdek seviyesinde çözer.</p>
+            <h3 data-i18n="f2_h3">Vanguard & TPM Bypass</h3>
+            <p data-i18n="f2_p">VAN 152, VAL 5 ve TPM/HVCI uyarılarını ekstra hiçbir programa gerek kalmadan doğrudan çekirdek seviyesinde çözer.</p>
         </div>
         <div class="feat-card">
             <div class="feat-icon">03</div>
-            <h3>Birebir Kurulum Desteği</h3>
-            <p>Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.</p>
+            <h3 data-i18n="f3_h3">Birebir Kurulum Desteği</h3>
+            <p data-i18n="f3_p">Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.</p>
         </div>
     </div>
 </section>
-<section id="nasil" class="sec wrap">
+
+        <section id="nasil" class="sec wrap">
     <div class="sec-head">
-        <small>SÜREÇ</small>
-        <h2>3 Adımda Nasıl Çalışır?</h2>
-        <p>Dakikalar içinde Valorant donanım yasaklarınızdan kurtulun ve oyuna geri dönün.</p>
+        <small data-i18n="how_small">SÜREÇ</small>
+        <h2 data-i18n="how_h2">3 Adımda Nasıl Çalışır?</h2>
+        <p data-i18n="how_p">Dakikalar içinde Valorant donanım yasaklarınızdan kurtulun ve oyuna geri dönün.</p>
     </div>
     <div class="steps-grid">
         <div class="step-card">
-            <span class="step-num">ADIM 01</span>
-            <h4>Paket Seçimi & Teslimat</h4>
-            <p>Size uygun One-Time veya Lifetime paketi seçip Discord üzerinden bilet açarak lisansınızı anında teslim alın.</p>
+            <span class="step-num" data-i18n="s1_n">ADIM 01</span>
+            <h4 data-i18n="s1_h4">Paket Seçimi & Teslimat</h4>
+            <p data-i18n="s1_p">Size uygun One-Time veya Lifetime paketi seçip Discord üzerinden bilet açarak lisansınızı anında teslim alın.</p>
         </div>
         <div class="step-card">
-            <span class="step-num">ADIM 02</span>
-            <h4>Windows 10 Hazırlık & Kurulum</h4>
-            <p>Ekibimiz AnyDesk üzerinden bağlanarak gerekli temizlik ve seri numarası yenileme işlemlerini eksiksiz uygular.</p>
+            <span class="step-num" data-i18n="s2_n">ADIM 02</span>
+            <h4 data-i18n="s2_h4">Windows 10 Hazırlık & Kurulum</h4>
+            <p data-i18n="s2_p">Ekibimiz AnyDesk üzerinden bağlanarak gerekli temizlik ve seri numarası yenileme işlemlerini eksiksiz uygular.</p>
         </div>
         <div class="step-card">
-            <span class="step-num">ADIM 03</span>
-            <h4>Kalıcı Olarak Oyuna Dön</h4>
-            <p>Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp Valorant'a sorunsuz giriş yapın.</p>
+            <span class="step-num" data-i18n="s3_n">ADIM 03</span>
+            <h4 data-i18n="s3_h4">Kalıcı Olarak Oyuna Dön</h4>
+            <p data-i18n="s3_p">Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp Valorant'a sorunsuz giriş yapın.</p>
         </div>
     </div>
 </section>
 
 <section id="fiyatlar" class="sec wrap">
     <div class="sec-head">
-        <small>FİYATLANDIRMA</small>
-        <h2>Valorant Perm Spoofer Paketleri</h2>
-        <p>Yalnızca Windows 10 sistemler için geçerlidir. İhtiyacınıza uygun kalıcı paketi seçin.</p>
+        <small data-i18n="pr_small">FİYATLANDIRMA</small>
+        <h2 data-i18n="pr_h2">Valorant Perm Spoofer Paketleri</h2>
+        <p data-i18n="pr_p">Yalnızca Windows 10 sistemler için geçerlidir. İhtiyacınıza uygun kalıcı paketi seçin.</p>
     </div>
     <div class="pricing-grid">
         <div class="p-card">
             <div>
                 <div class="p-top">
-                    <span class="p-tag">Tek Seferlik</span>
-                    <span class="p-pill">1 Kullanım • Win 10</span>
+                    <span class="p-tag" data-i18n="p1_tag">Tek Seferlik</span>
+                    <span class="p-pill" data-i18n="p1_pill">1 Kullanım • Win 10</span>
                 </div>
                 <h3>One-Time Perm Spoofer</h3>
-                <p class="p-sub">Valorant için tek seferlik donanım banı kaldırma işlemi.</p>
+                <p class="p-sub" data-i18n="p1_sub">Valorant için tek seferlik donanım banı kaldırma işlemi.</p>
                 <div class="p-price">
-                    <b>450₺ / $10</b>
-                    <span>/ tek seferlik ödeme</span>
+                    <b id="price1">450₺</b>
+                    <span data-i18n="p_once">/ tek seferlik ödeme</span>
                 </div>
                 <ul class="p-list">
-                    <li><i>✓</i> Valorant (Vanguard) Kalıcı Serial Değişimi</li>
-                    <li><i>✓</i> Derin Sistem Temizleyici (Cleaner) Dahil</li>
-                    <li><i>✓</i> TPM 2.0 & Secure Boot Spoofer</li>
-                    <li><i>✓</i> Sadece Windows 10 (1809 - 22H2) Desteği</li>
-                    <li><i>✓</i> AnyDesk Ücretsiz Kurulum Desteği</li>
+                    <li><i>✓</i> <span data-i18n="p1_l1">Valorant (Vanguard) Kalıcı Serial Değişimi</span></li>
+                    <li><i>✓</i> <span data-i18n="p1_l2">Derin Sistem Temizleyici (Cleaner) Dahil</span></li>
+                    <li><i>✓</i> <span data-i18n="p1_l3">TPM 2.0 & Secure Boot Bypass</span></li>
+                    <li><i>✓</i> <span data-i18n="p1_l4">Sadece Windows 10 (1809 - 22H2) Desteği</span></li>
+                    <li><i>✓</i> <span data-i18n="p1_l5">AnyDesk Ücretsiz Kurulum Desteği</span></li>
                 </ul>
             </div>
-            <button class="buy-btn" onclick="openModal('One-Time Perm Spoofer (Valorant)', '450₺')">One-Time Satın Al</button>
+            <button class="buy-btn" onclick="openModal(1)" data-i18n="p1_btn">One-Time Satın Al</button>
         </div>
+
                 <div class="p-card p-popular">
-            <div class="ribbon">EN ÇOK TERCİH EDİLEN</div>
+            <div class="ribbon" data-i18n="p2_rib">EN ÇOK TERCİH EDİLEN</div>
             <div>
                 <div class="p-top">
-                    <span class="p-tag" style="color:#fb7185;">Sınırsız Erişim</span>
-                    <span class="p-pill" style="background:rgba(255,70,85,.2);color:#fecdd3;">Ömür Boyu • Win 10</span>
+                    <span class="p-tag" style="color:#fb7185;" data-i18n="p2_tag">Sınırsız Erişim</span>
+                    <span class="p-pill" style="background:rgba(255,70,85,.2);color:#fecdd3;" data-i18n="p2_pill">Ömür Boyu • Win 10</span>
                 </div>
                 <h3>Lifetime Perm Spoofer</h3>
-                <p class="p-sub">Valorant için istediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
+                <p class="p-sub" data-i18n="p2_sub">Valorant için istediğiniz zaman sınırsız kez kullanabilirsiniz.</p>
                 <div class="p-price">
-                    <b>1.100₺ / $25</b>
-                    <span>/ tek seferlik ödeme</span>
+                    <b id="price2">1.100₺</b>
+                    <span data-i18n="p_once">/ tek seferlik ödeme</span>
                 </div>
                 <ul class="p-list">
-                    <li><i>✓</i> <strong>Sınırsız</strong> Valorant Spoof & Cleaner Hakkı</li>
-                    <li><i>✓</i> Tüm Vanguard Güncellemelerine Erişim</li>
-                    <li><i>✓</i> TPM 2.0 & Secure Boot Spoofer</li>
-                    <li><i>✓</i> Sadece Windows 10 (1809 - 22H2) Desteği</li>
-                    <li><i>✓</i> 7/24 VIP Öncelikli Destek Hattı</li>
+                    <li><i>✓</i> <span data-i18n="p2_l1"><strong>Sınırsız</strong> Valorant Spoof & Cleaner Hakkı</span></li>
+                    <li><i>✓</i> <span data-i18n="p2_l2">Tüm Vanguard Güncellemelerine Erişim</span></li>
+                    <li><i>✓</i> <span data-i18n="p2_l3">TPM 2.0 & Secure Boot Bypass</span></li>
+                    <li><i>✓</i> <span data-i18n="p2_l4">Sadece Windows 10 (1809 - 22H2) Desteği</span></li>
+                    <li><i>✓</i> <span data-i18n="p2_l5">7/24 VIP Öncelikli Destek Hattı</span></li>
                 </ul>
             </div>
-            <button class="buy-btn buy-pop" onclick="openModal('Lifetime Perm Spoofer (Valorant)', '1.100₺')">Lifetime Satın Al</button>
+            <button class="buy-btn buy-pop" onclick="openModal(2)" data-i18n="p2_btn">Lifetime Satın Al</button>
         </div>
     </div>
 </section>
 
 <section id="sss" class="sec wrap">
     <div class="sec-head">
-        <small>MERAK EDİLENLER</small>
-        <h2>Sıkça Sorulan Sorular</h2>
+        <small data-i18n="faq_small">MERAK EDİLENLER</small>
+        <h2 data-i18n="faq_h2">Sıkça Sorulan Sorular</h2>
     </div>
     <div class="faq-list">
         <details>
-            <summary>Windows 11 işletim sisteminde çalışır mı? <span>+</span></summary>
-            <p>Hayır. OPENFLIX Perm Spoofer yalnızca Windows 10 (1809 - 22H2 arası tüm sürümler) ile uyumludur. Windows 11 kullanıyorsanız işlem öncesi Windows 10 kurulumu yapmanız gerekir.</p>
+            <summary><span data-i18n="q1_t">Windows 11 işletim sisteminde çalışır mı?</span> <span>+</span></summary>
+            <p data-i18n="q1_p">Hayır. OPENFLIX Perm Spoofer yalnızca Windows 10 (1809 - 22H2 arası tüm sürümler) ile uyumludur. Windows 11 kullanıyorsanız işlem öncesi Windows 10 kurulumu yapmanız gerekir.</p>
         </details>
         <details>
-            <summary>Hangi oyunlar için geçerlidir? <span>+</span></summary>
-            <p>Ürünümüz yalnızca Valorant (Riot Vanguard) donanım yasaklarını (VAN 152, VAL 5 vb.) kalıcı olarak kaldırmak üzere geliştirilmiştir.</p>
+            <summary><span data-i18n="q2_t">Hangi oyunlar için geçerlidir?</span> <span>+</span></summary>
+            <p data-i18n="q2_p">Ürünümüz yalnızca Valorant (Riot Vanguard) donanım yasaklarını (VAN 152, VAL 5 vb.) kalıcı olarak kaldırmak üzere geliştirilmiştir.</p>
         </details>
         <details>
-            <summary>Bilgisayarı yeniden başlatınca veya format atınca serialler eski haline döner mi? <span>+</span></summary>
-            <p>Hayır. Ürünümüz kalıcı (Permanent) olarak çalışır; bilgisayarı yeniden başlatsanız dahi yeni serialleriniz korunur.</p>
+            <summary><span data-i18n="q3_t">Bilgisayarı yeniden başlatınca veya format atınca serialler eski haline döner mi?</span> <span>+</span></summary>
+            <p data-i18n="q3_p">Hayır. Ürünümüz kalıcı (Permanent) olarak çalışır; bilgisayarı yeniden başlatsanız veya tekrar Windows 10 formatı atsanız dahi yeni serialleriniz korunur.</p>
         </details>
         <details>
-            <summary>Ödeme sonrası teslimat ne kadar sürer? <span>+</span></summary>
-            <p>Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.</p>
+            <summary><span data-i18n="q4_t">Ödeme sonrası teslimat ne kadar sürer?</span> <span>+</span></summary>
+            <p data-i18n="q4_p">Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.</p>
         </details>
     </div>
 </section>
 
 <footer>
     <div class="wrap foot-box">
-        <div><strong style="color:#fff;">OPEN<span style="color:#ff4655;">FLIX</span></strong> • Tüm hakları saklıdır © 2026</div>
-        <div style="display:flex;gap:26px;">
-            <a href="#uyumluluk">Sistem & Durum</a>
-            <a href="#nasil">Nasıl Çalışır?</a>
-            <a href="#fiyatlar">Paketler</a>
-            <a href="#sss">S.S.S</a>
-            <a href="https://discord.gg/rEs6wZqEAM" target="_blank">Discord Destek</a>
+        <div><strong style="color:#fff;">OPEN<span style="color:#ff4655;">FLIX</span></strong> • <span data-i18n="foot_copy">Tüm hakları saklıdır © 2026</span></div>
+        <div class="foot-links">
+            <a href="#uyumluluk" data-i18n="nav_status">Sistem & Durum</a>
+            <a href="#fiyatlar" data-i18n="nav_pricing">Paketler</a>
+            <a href="https://discord.gg" target="_blank">Discord</a>
+            <a href="https://discord.gg" target="_blank" data-i18n="foot_backup">Yedek Sunucu</a>
         </div>
     </div>
 </footer>
 
-<div id="buyModal" class="modal">
+        <div id="buyModal" class="modal">
     <div class="modal-card">
         <button class="close-x" onclick="closeModal()">&times;</button>
-        <div style="font-size:12px;font-weight:800;color:#ff4655;text-transform:uppercase;letter-spacing:1.2px;">Sipariş Özeti</div>
-        <h3 id="modalProduct" style="font-size:24px;font-weight:800;margin:8px 0 22px;">Ürün Adı</h3>
+        <div style="font-size:12px;font-weight:800;color:#ff4655;text-transform:uppercase;letter-spacing:1.2px;" data-i18n="mod_tag">Sipariş Özeti</div>
+        <h3 id="modalProduct" style="font-size:23px;font-weight:800;margin:8px 0 22px;">Ürün Adı</h3>
         <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:18px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
-            <span style="font-size:14px;color:#9ca3af;">Ödenecek Tutar:</span>
+            <span style="font-size:14px;color:#9ca3af;" data-i18n="mod_pay">Ödenecek Tutar:</span>
             <span id="modalPrice" style="font-size:26px;font-weight:800;color:#ff4655;">0₺</span>
         </div>
-        <p style="font-size:13px;color:#9ca3af;line-height:1.65;margin-bottom:24px;">
-            Yalnızca Windows 10 ve Valorant için geçerlidir. Papara, Havale/EFT, Kredi Kartı veya Kripto ile ödeme yapmak için Discord sunucumuzdan bilet (ticket) oluşturun.
+        <p style="font-size:13px;color:#9ca3af;line-height:1.65;margin-bottom:24px;" data-i18n="mod_desc">
+            Yalnızca Windows 10 ve Valorant için geçerlidir. <strong>Kripto (USDT/LTC/BTC)</strong>, <strong>Binance Gift Card</strong>, <strong>Shopier</strong> veya <strong>Hediye Kartı</strong> ile ödeme yapmak için Discord sunucumuzdan bilet (ticket) oluşturun.
         </p>
-        <a href="https://discord.gg/rEs6wZqEAM" target="_blank" class="btn-main" style="display:block;text-align:center;width:100%;">
+        <a href="https://discord.gg" target="_blank" class="btn-main" style="display:block;text-align:center;width:100%;" data-i18n="mod_btn">
             Discord Sunucusuna Git
         </a>
     </div>
 </div>
 
 <script>
-function openModal(product, price) {
-    document.getElementById('modalProduct').innerText = product;
-    document.getElementById('modalPrice').innerText = price;
+let currentLang = 'tr';
+const i18n = {
+    tr: {
+        nav_status: "Sistem & Durum", nav_features: "Özellikler", nav_how: "Nasıl Çalışır?", nav_pricing: "Paketler", nav_faq: "S.S.S", nav_dc: "Discord Katıl",
+        hero_pill: "VALORANT VANGUARD • UNDETECTED", hero_title_1: "Valorant HWID Banlarını", hero_title_2: "Kalıcı Olarak Kaldırın",
+        hero_desc: "Windows 10 sistemler için özel geliştirilen OPENFLIX Perm Spoofer ile anakart, disk, MAC, UUID ve TPM seriallerinizi tek işlemle kalıcı olarak yenileyin.",
+        hero_btn1: "Paketleri İncele", hero_btn2: "Nasıl Çalışır?",
+        stat1_t: "SADECE VALORANT", stat1_s: "Vanguard Tam Bypass", stat2_t: "WINDOWS 10", stat2_s: "1809 - 22H2 Tam Uyum", stat3_t: "%100 KALICI", stat3_s: "Format Sonrası Korunur",
+        req_small: "SİSTEM & DURUM", req_h2: "Uyumluluk ve Anlık Durum", req_p: "OPENFLIX Perm Spoofer yalnızca Valorant ve Windows 10 sistemler için optimize edilmiştir.",
+        req1_t: "OYUN: VALORANT (VANGUARD)", req2_t: "İŞLETİM SİSTEMİ: WINDOWS 10", req2_b: "SADECE WIN 10", req3_t: "HATA ÇÖZÜMÜ: VAN 152 / VAL 5", req3_b: "AKTİF", req4_t: "TPM 2.0 & SECURE BOOT", req4_b: "BYPASS AKTİF",
+        feat_small: "ÖZELLİKLER", feat_h2: "Neden OPENFLIX Tercih Etmelisiniz?", feat_p: "Sadece Valorant motoruna odaklanan yüksek güvenlikli ve kalıcı altyapı.",
+        f1_h3: "Tüm Anakartlarla Uyumlu", f1_p: "ASUS, MSI, Gigabyte, ASRock, Biostar ve tüm laptop modelleri dahil Windows 10 kurulu her sistemde sorunsuz çalışır.",
+        f2_h3: "Vanguard & TPM Bypass", f2_p: "VAN 152, VAL 5 ve TPM/HVCI uyarılarını ekstra hiçbir programa gerek kalmadan doğrudan çekirdek seviyesinde çözer.",
+        f3_h3: "Birebir Kurulum Desteği", f3_p: "Satın alım sonrası ekibimiz AnyDesk üzerinden bağlanarak tüm işlemleri sizin yerinize eksiksiz tamamlar.",
+        how_small: "SÜREÇ", how_h2: "3 Adımda Nasıl Çalışır?", how_p: "Dakikalar içinde Valorant donanım yasaklarınızdan kurtulun ve oyuna geri dönün.",
+        s1_n: "ADIM 01", s1_h4: "Paket Seçimi & Teslimat", s1_p: "Size uygun One-Time veya Lifetime paketi seçip Discord üzerinden bilet açarak lisansınızı anında teslim alın.",
+        s2_n: "ADIM 02", s2_h4: "Windows 10 Hazırlık & Kurulum", s2_p: "Ekibimiz AnyDesk üzerinden bağlanarak gerekli temizlik ve seri numarası yenileme işlemlerini eksiksiz uygular.",
+        s3_n: "ADIM 03", s3_h4: "Kalıcı Olarak Oyuna Dön", s3_p: "Yeni donanım kimliğiniz sisteminize kalıcı olarak işlenir. Bilgisayarı yeniden başlatıp Valorant'a sorunsuz giriş yapın.",
+        pr_small: "FİYATLANDIRMA", pr_h2: "Valorant Perm Spoofer Paketleri", pr_p: "Yalnızca Windows 10 sistemler için geçerlidir. İhtiyacınıza uygun kalıcı paketi seçin.",
+        p1_tag: "Tek Seferlik", p1_pill: "1 Kullanım • Win 10", p1_sub: "Valorant için tek seferlik donanım banı kaldırma işlemi.", p_once: "/ tek seferlik ödeme",
+        p1_l1: "Valorant (Vanguard) Kalıcı Serial Değişimi", p1_l2: "Derin Sistem Temizleyici (Cleaner) Dahil", p1_l3: "TPM 2.0 & Secure Boot Bypass", p1_l4: "Sadece Windows 10 (1809 - 22H2) Desteği", p1_l5: "AnyDesk Ücretsiz Kurulum Desteği", p1_btn: "One-Time Satın Al",
+        p2_rib: "EN ÇOK TERCİH EDİLEN", p2_tag: "Sınırsız Erişim", p2_pill: "Ömür Boyu • Win 10", p2_sub: "Valorant için istediğiniz zaman sınırsız kez kullanabilirsiniz.",
+        p2_l1: "<strong>Sınırsız</strong> Valorant Spoof & Cleaner Hakkı", p2_l2: "Tüm Vanguard Güncellemelerine Erişim", p2_l3: "TPM 2.0 & Secure Boot Bypass", p2_l4: "Sadece Windows 10 (1809 - 22H2) Desteği", p2_l5: "7/24 VIP Öncelikli Destek Hattı", p2_btn: "Lifetime Satın Al",
+        faq_small: "MERAK EDİLENLER", faq_h2: "Sıkça Sorulan Sorular",
+        q1_t: "Windows 11 işletim sisteminde çalışır mı?", q1_p: "Hayır. OPENFLIX Perm Spoofer yalnızca Windows 10 (1809 - 22H2 arası tüm sürümler) ile uyumludur. Windows 11 kullanıyorsanız işlem öncesi Windows 10 kurulumu yapmanız gerekir.",
+        q2_t: "Hangi oyunlar için geçerlidir?", q2_p: "Ürünümüz yalnızca Valorant (Riot Vanguard) donanım yasaklarını (VAN 152, VAL 5 vb.) kalıcı olarak kaldırmak üzere geliştirilmiştir.",
+        q3_t: "Bilgisayarı yeniden başlatınca veya format atınca serialler eski haline döner mi?", q3_p: "Hayır. Ürünümüz kalıcı (Permanent) olarak çalışır; bilgisayarı yeniden başlatsanız veya tekrar Windows 10 formatı atsanız dahi yeni serialleriniz korunur.",
+        q4_t: "Ödeme sonrası teslimat ne kadar sürer?", q4_p: "Discord sunucumuz üzerinden bilet açtığınızda ödemeniz onaylanır onaylanmaz lisans anahtarınız ve kurulum dosyalarınız anında teslim edilir.",
+        foot_copy: "Tüm hakları saklıdır © 2026", foot_backup: "Yedek Sunucu",
+        mod_tag: "Sipariş Özeti", mod_pay: "Ödenecek Tutar:", mod_btn: "Discord Sunucusuna Git",
+        mod_desc: "Yalnızca Windows 10 ve Valorant için geçerlidir. <strong>Kripto (USDT/LTC/BTC)</strong>, <strong>Binance Gift Card</strong>, <strong>Shopier</strong> veya <strong>Hediye Kartı</strong> ile ödeme yapmak için Discord sunucumuzdan bilet (ticket) oluşturun.",
+        price1: "450₺", price2: "1.100₺", prod1: "One-Time Perm Spoofer (Valorant)", prod2: "Lifetime Perm Spoofer (Valorant)"
+    },
+        en: {
+        nav_status: "Status & System", nav_features: "Features", nav_how: "How It Works", nav_pricing: "Pricing", nav_faq: "FAQ", nav_dc: "Join Discord",
+        hero_pill: "VALORANT VANGUARD • UNDETECTED", hero_title_1: "Bypass Valorant HWID Bans", hero_title_2: "Permanently & Safely",
+        hero_desc: "Engineered exclusively for Windows 10, OPENFLIX Perm Spoofer permanently resets your motherboard, disk, MAC, UUID, and TPM serials in a single process.",
+        hero_btn1: "View Packages", hero_btn2: "How It Works",
+        stat1_t: "VALORANT ONLY", stat1_s: "Full Vanguard Bypass", stat2_t: "WINDOWS 10", stat2_s: "1809 - 22H2 Supported", stat3_t: "100% PERMANENT", stat3_s: "Survives Windows Reinstall",
+        req_small: "SYSTEM & STATUS", req_h2: "Compatibility & Live Status", req_p: "OPENFLIX Perm Spoofer is strictly optimized for Valorant and Windows 10 systems.",
+        req1_t: "GAME: VALORANT (VANGUARD)", req2_t: "OPERATING SYSTEM: WINDOWS 10", req2_b: "WIN 10 ONLY", req3_t: "ERROR FIX: VAN 152 / VAL 5", req3_b: "OPERATIONAL", req4_t: "TPM 2.0 & SECURE BOOT", req4_b: "BYPASS ACTIVE",
+        feat_small: "FEATURES", feat_h2: "Why Choose OPENFLIX?", feat_p: "High-security, permanent infrastructure dedicated solely to the Valorant engine.",
+        f1_h3: "All Motherboards Supported", f1_p: "Works seamlessly on ASUS, MSI, Gigabyte, ASRock, Biostar, and all laptop models running Windows 10.",
+        f2_h3: "Vanguard & TPM Bypass", f2_p: "Resolves VAN 152, VAL 5, and TPM/HVCI restrictions at the kernel level without extra third-party tools.",
+        f3_h3: "1-on-1 Setup Assistance", f3_p: "After purchase, our support team connects via AnyDesk to complete the entire setup process for you.",
+        how_small: "PROCESS", how_h2: "How It Works in 3 Steps", how_p: "Remove your Valorant hardware ban and get back in-game within minutes.",
+        s1_n: "STEP 01", s1_h4: "Select Plan & Instant Delivery", s1_p: "Choose One-Time or Lifetime, open a ticket on our Discord server, and receive your license key immediately.",
+        s2_n: "STEP 02", s2_h4: "Windows 10 Prep & Spoofing", s2_p: "Our team connects via AnyDesk to perform deep trace cleaning and permanent hardware serial replacement.",
+        s3_n: "STEP 03", s3_h4: "Play Permanently Unbanned", s3_p: "Your new hardware identity is permanently written. Restart your PC and enjoy Valorant without restrictions.",
+        pr_small: "PRICING", pr_h2: "Valorant Perm Spoofer Plans", pr_p: "Valid exclusively for Windows 10 systems. Choose the permanent plan that fits your needs.",
+        p1_tag: "Single Use", p1_pill: "1 Use • Win 10", p1_sub: "Single-use permanent hardware ban removal for Valorant.", p_once: "/ one-time payment",
+        p1_l1: "Permanent Valorant (Vanguard) Serial Reset", p1_l2: "Deep System Trace Cleaner Included", p1_l3: "TPM 2.0 & Secure Boot Bypass", p1_l4: "Windows 10 (1809 - 22H2) Only", p1_l5: "Free 1-on-1 AnyDesk Setup Support", p1_btn: "Buy One-Time",
+        p2_rib: "MOST POPULAR", p2_tag: "Unlimited Access", p2_pill: "Lifetime • Win 10", p2_sub: "Unlimited permanent spoof usage for Valorant whenever you need.",
+        p2_l1: "<strong>Unlimited</strong> Valorant Spoof & Cleaner Uses", p2_l2: "Free Access to All Vanguard Updates", p2_l3: "TPM 2.0 & Secure Boot Bypass", p2_l4: "Windows 10 (1809 - 22H2) Only", p2_l5: "24/7 VIP Priority Support Line", p2_btn: "Buy Lifetime",
+        faq_small: "FAQ", faq_h2: "Frequently Asked Questions",
+        q1_t: "Does it work on Windows 11?", q1_p: "No. OPENFLIX Perm Spoofer strictly supports Windows 10 (all builds from 1809 to 22H2). If you are on Windows 11, you must install Windows 10 before the process.",
+        q2_t: "Which games are supported?", q2_p: "Our spoofer is engineered exclusively to permanently bypass Valorant (Riot Vanguard) hardware bans such as VAN 152 and VAL 5.",
+        q3_t: "Do serials revert after restarting or formatting?", q3_p: "No. Our product operates permanently; your new hardware serials remain intact even after rebooting or reinstalling Windows 10.",
+        q4_t: "How fast is delivery after payment?", q4_p: "Once you open a ticket on our Discord server and complete payment, your license key and loader are delivered instantly.",
+        foot_copy: "All rights reserved © 2026", foot_backup: "Backup Server",
+        mod_tag: "Order Summary", mod_pay: "Total Amount:", mod_btn: "Go to Discord Server",
+        mod_desc: "Strictly for Windows 10 & Valorant only. Open a ticket on our Discord server to pay via <strong>Crypto (USDT/LTC/BTC)</strong>, <strong>Binance Gift Card</strong>, <strong>Shopier</strong>, or <strong>Gift Cards</strong>.",
+        price1: "$15", price2: "$35", prod1: "One-Time Perm Spoofer (Valorant)", prod2: "Lifetime Perm Spoofer (Valorant)"
+    }
+};
+    function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btnTR').classList.toggle('active', lang === 'tr');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+    const d = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.innerHTML = d[key];
+    });
+    document.getElementById('price1').innerText = d.price1;
+    document.getElementById('price2').innerText = d.price2;
+}
+
+function openModal(plan) {
+    const d = i18n[currentLang];
+    document.getElementById('modalProduct').innerText = plan === 1 ? d.prod1 : d.prod2;
+    document.getElementById('modalPrice').innerText = plan === 1 ? d.price1 : d.price2;
     document.getElementById('buyModal').style.display = 'flex';
 }
 function closeModal() {
@@ -425,9 +524,9 @@ window.onclick = function(e) {
     if (e.target === document.getElementById('buyModal')) closeModal();
 }
 
-const canvas = document.getElementById('cyberWave');
+const canvas = document.getElementById('cyberCanvas');
 const ctx = canvas.getContext('2d');
-let w, h, time = 0;
+let w, h, time = 0, sparks = [];
 
 function resize() {
     w = canvas.width = window.innerWidth;
@@ -436,32 +535,51 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-function drawWave() {
+for (let i = 0; i < 45; i++) {
+    sparks.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.6,
+        vy: -(Math.random() * 0.45 + 0.15),
+        alpha: Math.random() * 0.6 + 0.2,
+        red: Math.random() > 0.35
+    });
+}
+
+function renderScene() {
     ctx.clearRect(0, 0, w, h);
     time += 0.018;
 
-    const rows = 28;
-    const cols = 36;
-    const horizon = h * 0.38;
+    for (let s of sparks) {
+        s.y += s.vy;
+        if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.red ? `rgba(255, 70, 85, ${s.alpha})` : `rgba(168, 85, 247, ${s.alpha})`;
+        ctx.fill();
+    }
+
+    const rows = 30;
+    const cols = 38;
+    const horizon = h * 0.36;
 
     for (let r = 0; r < rows; r++) {
         let progress = r / rows;
-        let yBase = horizon + Math.pow(progress, 2.0) * (h - horizon + 80);
-        let alpha = Math.sin(progress * Math.PI) * 0.65;
+        let yBase = horizon + Math.pow(progress, 2.0) * (h - horizon + 90);
+        let alpha = Math.sin(progress * Math.PI) * 0.68;
 
         ctx.beginPath();
-        ctx.lineWidth = 1.2 + progress * 1.6;
-        ctx.strokeStyle = r % 2 === 0 
-            ? `rgba(255, 70, 85, ${alpha})` 
-            : `rgba(168, 85, 247, ${alpha * 0.9})`;
+        ctx.lineWidth = 1.2 + progress * 1.7;
+        ctx.strokeStyle = r % 2 === 0
+            ? `rgba(255, 70, 85, ${alpha})`
+            : `rgba(147, 51, 234, ${alpha * 0.92})`;
 
         for (let c = 0; c <= cols; c++) {
             let xRatio = c / cols;
             let x = xRatio * w;
-            let wave = Math.sin(xRatio * 7 + time + r * 0.35) * (16 * progress)
-                     + Math.cos(xRatio * 4 - time * 0.8) * (12 * progress);
+            let wave = Math.sin(xRatio * 7.5 + time + r * 0.35) * (17 * progress)
+                     + Math.cos(xRatio * 4.2 - time * 0.85) * (13 * progress);
             let y = yBase + wave;
-
             if (c === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
         }
@@ -470,13 +588,13 @@ function drawWave() {
 
     for (let c = 0; c <= cols; c++) {
         let xRatio = c / cols;
-        let topX = w * 0.5 + (xRatio - 0.5) * (w * 0.35);
-        let botX = w * 0.5 + (xRatio - 0.5) * (w * 1.65);
+        let topX = w * 0.5 + (xRatio - 0.5) * (w * 0.32);
+        let botX = w * 0.5 + (xRatio - 0.5) * (w * 1.7);
 
         let grad = ctx.createLinearGradient(topX, horizon, botX, h);
         grad.addColorStop(0, 'rgba(255, 70, 85, 0)');
-        grad.addColorStop(0.5, 'rgba(255, 70, 85, 0.22)');
-        grad.addColorStop(1, 'rgba(168, 85, 247, 0.35)');
+        grad.addColorStop(0.5, 'rgba(255, 70, 85, 0.24)');
+        grad.addColorStop(1, 'rgba(168, 85, 247, 0.38)');
 
         ctx.beginPath();
         ctx.strokeStyle = grad;
@@ -486,9 +604,9 @@ function drawWave() {
         ctx.stroke();
     }
 
-    requestAnimationFrame(drawWave);
+    requestAnimationFrame(renderScene);
 }
-drawWave();
+renderScene();
 </script>
 </body>
 </html>
